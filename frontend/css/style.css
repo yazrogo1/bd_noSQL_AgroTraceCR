@@ -115,3 +115,73 @@ body {
         font-size: 100px;
     }
 }
+
+/* Organización de módulos de la página principal */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.module-section {
+    margin-bottom: 55px;
+    scroll-margin-top: 30px;
+}
+
+.module-section:last-child {
+    margin-bottom: 0;
+}
+
+.module-section-heading {
+    border-bottom: 2px solid #dce9df;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.module-section-heading h3 {
+    color: #174d35;
+    font-weight: 700;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.module-section-heading h3 i {
+    margin-right: 8px;
+}
+
+.module-section-heading p {
+    color: #68756b;
+    margin-bottom: 0;
+}
+
+.module-section .modulo-icon {
+    color: #287747;
+}
+
+.module-section .modulo-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.module-section .modulo-card .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.module-section .modulo-card p {
+    margin-bottom: 20px;
+}
+
+.module-section .modulo-card h4 {
+    font-size: 21px;
+}
+
+@media (max-width: 768px) {
+
+    .module-section-heading h3 {
+        font-size: 22px;
+    }
+
+    .module-section {
+        margin-bottom: 35px;
+    }
+}

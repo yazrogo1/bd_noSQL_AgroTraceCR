@@ -5,6 +5,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+.env.local
 
 # Archivos del sistema
 .DS_Store
@@ -12,3 +13,4 @@ Thumbs.db
 
 # Logs
 npm-debug.log*
+*.log

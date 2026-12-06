@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi carrito | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+
+    <link rel="stylesheet" href="css/purchases.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            🌱 AgroTrace CR
+        </a>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="order-history.html" class="btn btn-light">
+
+                <i class="bi bi-clock-history"></i>
+
+                Mis pedidos
+
+            </a>
+
+            <a href="catalog.html" class="btn btn-outline-light">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Volver al catálogo
+
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                Volver al inicio
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+    <main class="container py-5">
+
+        <div class="purchase-heading mb-4">
+
+            <h1>
+
+                <i class="bi bi-cart3"></i>
+
+                Mi carrito de compras
+
+            </h1>
+
+            <p>
+                Revisa tus productos y completa la dirección de entrega.
+            </p>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none"></div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <section class="purchase-panel mb-4">
+
+                    <h4>Productos seleccionados</h4>
+
+                    <div id="carritoVacio"
+                         class="text-center py-5 d-none">
+
+                        <i class="bi bi-cart-x empty-icon"></i>
+
+                        <h5>Tu carrito está vacío</h5>
+
+                        <p>Agrega productos desde nuestro catálogo.</p>
+
+                        <a href="catalog.html"
+                           class="btn btn-success">
+
+                            Explorar productos
+
+                        </a>
+
+                    </div>
+
+                    <div id="tablaCarrito"
+                         class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th>Cantidad</th>
+                                    <th>Subtotal</th>
+                                    <th></th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="listaCarrito"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section class="purchase-panel">
+
+                    <h4>
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        Dirección de entrega
+
+                    </h4>
+
+                    <form id="formPedido">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label for="provincia"
+                                       class="form-label">
+
+                                    Provincia
+
+                                </label>
+
+                                <select id="provincia"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Seleccione
+                                    </option>
+
+                                    <option>San José</option>
+                                    <option>Alajuela</option>
+                                    <option>Cartago</option>
+                                    <option>Heredia</option>
+                                    <option>Guanacaste</option>
+                                    <option>Puntarenas</option>
+                                    <option>Limón</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="canton"
+                                       class="form-label">
+
+                                    Cantón
+
+                                </label>
+
+                                <input id="canton"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="distrito"
+                                       class="form-label">
+
+                                    Distrito
+
+                                </label>
+
+                                <input id="distrito"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label for="direccion"
+                                       class="form-label">
+
+                                    Dirección exacta
+
+                                </label>
+
+                                <textarea id="direccion"
+                                          class="form-control"
+                                          rows="3"
+                                          required></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <section class="purchase-panel order-summary">
+
+                    <h4>Resumen del pedido</h4>
+
+                    <div class="summary-row">
+
+                        <span>Productos diferentes</span>
+
+                        <strong id="totalProductos">0</strong>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row">
+
+                        <span>Total estimado</span>
+
+                        <strong id="totalPedido"
+                                class="order-total">
+
+                            ₡0
+
+                        </strong>
+
+                    </div>
+
+                    <button type="submit"
+                            form="formPedido"
+                            id="btnConfirmar"
+                            class="btn btn-success w-100 mt-4">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Confirmar pedido
+
+                    </button>
+
+                    <button type="button"
+                            id="btnVaciar"
+                            class="btn btn-outline-danger w-100 mt-2">
+
+                        Vaciar carrito
+
+                    </button>
+
+                    <p class="text-muted small mt-3 mb-0">
+
+                        El precio y la disponibilidad serán
+                        verificados al registrar el pedido.
+
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="js/orders.js"></script>
+
+</body>
+
+</html>

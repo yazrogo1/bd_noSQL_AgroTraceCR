@@ -1,4 +1,3 @@
-
 const API_URL = "http://localhost:3000/api";
 
 async function solicitar(ruta, metodo = "GET", datos) {
@@ -55,5 +54,19 @@ export const api = {
 
     eliminar(modulo, id) {
         return solicitar(`${modulo}/${id}`, "DELETE");
+    },
+
+    // Funciones para pedidos, envíos y reseñas
+
+    consultar(ruta) {
+        return solicitar(ruta);
+    },
+
+    modificar(ruta, datos) {
+        return solicitar(ruta, "PATCH", datos);
+    },
+
+    borrar(ruta) {
+        return solicitar(ruta, "DELETE");
     }
 };

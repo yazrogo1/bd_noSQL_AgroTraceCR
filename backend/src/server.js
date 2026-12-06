@@ -9,7 +9,10 @@ import {
     configurarOrganizationsFarms,
     configurarCrops,
     configurarLots,
-    configurarCertifications
+    configurarCertifications,
+    configurarOrders,
+    configurarShipments,
+    configurarReviews
 } from "./config/validations.js";
 
 import usersRoutes from "./routes/users.routers.js";
@@ -18,6 +21,9 @@ import farmsRoutes from "./routes/farms.routers.js";
 import cropsRoutes from "./routes/crops.routers.js";
 import lotsRoutes from "./routes/lots.routers.js";
 import certificationsRoutes from "./routes/certifications.routers.js";
+import ordersRoutes from "./routes/orders.routers.js";
+import shipmentsRoutes from "./routes/shipments.routers.js";
+import reviewsRoutes from "./routes/reviews.routers.js";
 
 dotenv.config();
 
@@ -46,17 +52,28 @@ app.use("/api/farms", farmsRoutes);
 app.use("/api/crops", cropsRoutes);
 app.use("/api/lots", lotsRoutes);
 app.use("/api/certifications", certificationsRoutes);
+app.use("/api/orders", ordersRoutes);
+app.use("/api/shipments", shipmentsRoutes);
+app.use("/api/reviews", reviewsRoutes);
 
 async function iniciarServidor() {
     try {
 
         await connectDB();
 
+        // Integrante 1
         await configurarValidaciones();
         await configurarOrganizationsFarms();
+
+        // Integrante 2
         await configurarCrops();
         await configurarLots();
         await configurarCertifications();
+
+        // Integrante 3
+        await configurarOrders();
+        await configurarShipments();
+        await configurarReviews();
 
         app.listen(PORT, () => {
             console.log(

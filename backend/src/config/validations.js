@@ -609,3 +609,326 @@ export async function configurarCertifications() {
         "Validaciones e índices de certifications configurados"
     );
 }
+
+
+export async function configurarOrders() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "orders", {
+        bsonType: "object",
+
+        required: [
+            "buyerId",
+            "items",
+            "total",
+            "currency",
+            "deliveryAddress",
+            "status",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        properties: {
+
+            buyerId: {
+                bsonType: "objectId"
+            },
+
+            items: {
+                bsonType: "array",
+                minItems: 1,
+
+                items: {
+                    bsonType: "object",
+
+                    required: [
+                        "lotId",
+                        "quantity",
+                        "unit",
+                        "unitPrice",
+                        "subtotal"
+                    ],
+
+                    properties: {
+
+                        lotId: {
+                            bsonType: "objectId"
+                        },
+
+                        quantity: {
+                            ...numero,
+                            minimum: 0,
+                            exclusiveMinimum: true
+                        },
+
+                        unit: texto,
+
+                        unitPrice: {
+                            bsonType: "object",
+
+                            required: [
+                                "amount",
+                                "currency"
+                            ],
+
+                            properties: {
+                                amount: {
+                                    bsonType: "decimal",
+                                    minimum: 0
+                                },
+
+                                currency: texto
+                            }
+                        },
+
+                        subtotal: {
+                            bsonType: "decimal",
+                            minimum: 0
+                        }
+                    }
+                }
+            },
+
+            total: {
+                bsonType: "decimal",
+                minimum: 0
+            },
+
+            currency: texto,
+
+            deliveryAddress: direccion,
+
+            status: {
+                enum: [
+                    "pending",
+                    "confirmed",
+                    "shipped",
+                    "delivered",
+                    "cancelled"
+                ]
+            },
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        }
+    });
+
+    await db.collection("orders").createIndex(
+        { buyerId: 1, createdAt: -1 }
+    );
+
+    await db.collection("orders").createIndex(
+        { status: 1 }
+    );
+
+    await db.collection("orders").createIndex(
+        { "items.lotId": 1 }
+    );
+
+    await db.collection("orders").createIndex(
+        { createdAt: -1 }
+    );
+
+    console.log(
+        "Validaciones e índices de orders configurados"
+    );
+}
+
+export async function configurarShipments() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "shipments", {
+        bsonType: "object",
+
+        required: [
+            "orderId",
+            "carrierId",
+            "trackingNumber",
+            "destination",
+            "status",
+            "trackingHistory",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        properties: {
+
+            orderId: {
+                bsonType: "objectId"
+            },
+
+            carrierId: {
+                bsonType: "objectId"
+            },
+
+            trackingNumber: texto,
+
+            destination: direccion,
+
+            status: {
+                enum: [
+                    "pending",
+                    "in_transit",
+                    "delivered",
+                    "cancelled"
+                ]
+            },
+
+            trackingHistory: {
+                bsonType: "array",
+                minItems: 1,
+
+                items: {
+                    bsonType: "object",
+
+                    required: [
+                        "status",
+                        "date"
+                    ],
+
+                    properties: {
+
+                        status: {
+                            enum: [
+                                "pending",
+                                "in_transit",
+                                "delivered",
+                                "cancelled"
+                            ]
+                        },
+
+                        location: texto,
+
+                        description: texto,
+
+                        date: {
+                            bsonType: "date"
+                        }
+                    }
+                }
+            },
+
+            estimatedDelivery: {
+                bsonType: "date"
+            },
+
+            deliveredAt: {
+                bsonType: "date"
+            },
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        }
+    });
+
+    await db.collection("shipments").createIndex(
+    { orderId: 1 },
+    { unique: true }
+);
+
+    await db.collection("shipments").createIndex(
+        { trackingNumber: 1 },
+        { unique: true }
+    );
+
+    await db.collection("shipments").createIndex(
+        { carrierId: 1, status: 1 }
+    );
+
+    await db.collection("shipments").createIndex(
+        { status: 1 }
+    );
+
+    console.log(
+        "Validaciones e índices de shipments configurados"
+    );
+}
+
+export async function configurarReviews() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "reviews", {
+        bsonType: "object",
+
+        required: [
+            "buyerId",
+            "orderId",
+            "lotId",
+            "rating",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        properties: {
+
+            buyerId: {
+                bsonType: "objectId"
+            },
+
+            orderId: {
+                bsonType: "objectId"
+            },
+
+            lotId: {
+                bsonType: "objectId"
+            },
+
+            rating: {
+                bsonType: "int",
+                minimum: 1,
+                maximum: 5
+            },
+
+            comment: {
+                bsonType: "string",
+                maxLength: 1000
+            },
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        }
+    });
+
+    await db.collection("reviews").createIndex(
+        { lotId: 1, createdAt: -1 }
+    );
+
+    await db.collection("reviews").createIndex(
+        { buyerId: 1, createdAt: -1 }
+    );
+
+    await db.collection("reviews").createIndex(
+        { orderId: 1 }
+    );
+
+    await db.collection("reviews").createIndex(
+        { buyerId: 1, orderId: 1, lotId: 1 },
+        { unique: true }
+    );
+
+    await db.collection("reviews").createIndex(
+        { lotId: 1, rating: 1 }
+    );
+
+    console.log(
+        "Validaciones e índices de reviews configurados"
+    );
+}

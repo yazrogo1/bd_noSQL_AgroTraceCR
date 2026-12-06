@@ -7,6 +7,8 @@
     <title>AgroTrace CR | Plataforma agrícola</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -21,9 +23,37 @@
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#nosotros">Acerca de</a></li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#administracion">
+                            Administración
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produccion">
+                            Producción
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#compras">
+                            Compras
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">
+                            Acerca de
+                        </a>
+                    </li>
+
                 </ul>
             </div>
         </div>
@@ -36,9 +66,10 @@
                     <span class="etiqueta">TECNOLOGÍA PARA EL CAMPO</span>
                     <h1>Conectamos el campo con el futuro</h1>
                     <p>
-                        Una plataforma para registrar productores, organizaciones
-                        y fincas, facilitando la gestión y trazabilidad agrícola
-                        de Costa Rica.
+                        Una plataforma para gestionar productores, fincas,
+                        cultivos y productos agrícolas, facilitando la
+                        comercialización directa, la distribución y la
+                        trazabilidad de los productos costarricenses.
                     </p>
                     <a href="#modulos" class="btn btn-agro btn-lg">
                         Explorar módulos
@@ -53,106 +84,579 @@
 
     <main class="container py-5" id="modulos">
 
+        <!-- Encabezado general -->
+
         <div class="text-center mb-5">
-            <span class="subtitulo">ADMINISTRACIÓN</span>
-            <h2 class="fw-bold">Módulos principales</h2>
+
+            <span class="subtitulo">
+                PLATAFORMA AGRÍCOLA
+            </span>
+
+            <h2 class="fw-bold">
+                Módulos principales
+            </h2>
+
             <p class="text-muted">
-                Gestiona la información de AgroTrace CR.
+                Gestiona la información y los procesos
+                de AgroTrace CR.
             </p>
 
-            <!-- Estado de conexión con el backend -->
-            <span id="estadoConexion" class="badge rounded-pill text-bg-secondary" role="status">
+            <span id="estadoConexion"
+                class="badge rounded-pill text-bg-secondary"
+                role="status">
+
                 Comprobando conexión...
+
             </span>
-        </div>
-
-        <div class="row g-4">
-
-            <!-- TARJETA USUARIOS -->
-            <div class="col-md-4">
-                <div class="card modulo-card h-100">
-                    <div class="card-body">
-                        <div class="modulo-icon">👨‍🌾</div>
-                        <h4>Usuarios</h4>
-                        <p>
-                            Registro y administración de
-                            productores y compradores.
-                        </p>
-
-                        <!-- Contador dinámico -->
-                        <div class="my-3 p-3 bg-light rounded">
-                            <h2 id="totalUsuarios" class="fw-bold text-success mb-1">
-                                --
-                            </h2>
-                            <small class="text-muted">
-                                Usuarios registrados
-                            </small>
-                        </div>
-
-                        <a href="users.html" class="btn btn-outline-success">
-                            Ver módulo
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TARJETA ORGANIZACIONES -->
-            <div class="col-md-4">
-                <div class="card modulo-card h-100">
-                    <div class="card-body">
-                        <div class="modulo-icon">🏢</div>
-                        <h4>Organizaciones</h4>
-                        <p>
-                            Gestión de empresas, restaurantes
-                            y otras organizaciones.
-                        </p>
-
-                        <!-- Contador dinámico -->
-                        <div class="my-3 p-3 bg-light rounded">
-                            <h2 id="totalOrganizaciones" class="fw-bold text-success mb-1">
-                                --
-                            </h2>
-                            <small class="text-muted">
-                                Organizaciones registradas
-                            </small>
-                        </div>
-
-                        <a href="organizations.html" class="btn btn-outline-success">
-                            Ver módulo
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TARJETA FINCAS -->
-            <div class="col-md-4">
-                <div class="card modulo-card h-100">
-                    <div class="card-body">
-                        <div class="modulo-icon">🚜</div>
-                        <h4>Fincas</h4>
-                        <p>
-                            Registro de fincas, ubicación,
-                            área y datos del productor.
-                        </p>
-
-                        <!-- Contador dinámico -->
-                        <div class="my-3 p-3 bg-light rounded">
-                            <h2 id="totalFincas" class="fw-bold text-success mb-1">
-                                --
-                            </h2>
-                            <small class="text-muted">
-                                Fincas registradas
-                            </small>
-                        </div>
-
-                        <a href="farms.html" class="btn btn-outline-success">
-                            Ver módulo
-                        </a>
-                    </div>
-                </div>
-            </div>
 
         </div>
+
+        <!-- ====================================== -->
+        <!-- ADMINISTRACIÓN                         -->
+        <!-- ====================================== -->
+
+        <section id="administracion" class="module-section">
+
+            <div class="module-section-heading">
+
+                <h3>
+                    <i class="bi bi-people"></i>
+                    Administración
+                </h3>
+
+                <p>
+                    Gestión de usuarios, organizaciones y fincas.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Usuarios -->
+
+                <div class="col-md-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+
+                            <h4>Usuarios</h4>
+
+                            <p>
+                                Registro y administración de los
+                                usuarios de la plataforma.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalUsuarios"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Usuarios registrados
+                                </small>
+
+                            </div>
+
+                            <a href="users.html"
+                            class="btn btn-outline-success">
+
+                                Ver módulo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Organizaciones -->
+
+                <div class="col-md-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-buildings"></i>
+                            </div>
+
+                            <h4>Organizaciones</h4>
+
+                            <p>
+                                Gestión de empresas, restaurantes
+                                y organizaciones agrícolas.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalOrganizaciones"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Organizaciones registradas
+                                </small>
+
+                            </div>
+
+                            <a href="organizations.html"
+                            class="btn btn-outline-success">
+
+                                Ver módulo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Fincas -->
+
+                <div class="col-md-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+
+                            <h4>Fincas</h4>
+
+                            <p>
+                                Registro de fincas, ubicación,
+                                área y datos del productor.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalFincas"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Fincas registradas
+                                </small>
+
+                            </div>
+
+                            <a href="farms.html"
+                            class="btn btn-outline-success">
+
+                                Ver módulo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- PRODUCCIÓN AGRÍCOLA                    -->
+        <!-- ====================================== -->
+
+        <section id="produccion" class="module-section">
+
+            <div class="module-section-heading">
+
+                <h3>
+                    <i class="bi bi-flower1"></i>
+                    Producción agrícola
+                </h3>
+
+                <p>
+                    Administración de cultivos, lotes
+                    y certificaciones.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Cultivos -->
+
+                <div class="col-md-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-flower1"></i>
+                            </div>
+
+                            <h4>Cultivos</h4>
+
+                            <p>
+                                Registro de productos agrícolas
+                                y sus características.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalCultivos"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Cultivos registrados
+                                </small>
+
+                            </div>
+
+                            <a href="crops.html"
+                            class="btn btn-outline-success">
+
+                                Ver módulo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Lotes -->
+
+                <div class="col-md-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+
+                            <h4>Lotes</h4>
+
+                            <p>
+                                Administración de cosechas,
+                                inventario y precios de productos.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalLotes"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Lotes registrados
+                                </small>
+
+                            </div>
+
+                            <a href="lots.html"
+                            class="btn btn-outline-success">
+
+                                Ver módulo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Certificaciones -->
+
+                <div class="col-md-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-patch-check"></i>
+                            </div>
+
+                            <h4>Certificaciones</h4>
+
+                            <p>
+                                Registro y consulta de
+                                certificaciones agrícolas.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalCertificaciones"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Certificaciones registradas
+                                </small>
+
+                            </div>
+
+                            <a href="certifications.html"
+                            class="btn btn-outline-success">
+
+                                Ver módulo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- COMPRAS Y DISTRIBUCIÓN                 -->
+        <!-- ====================================== -->
+
+        <section id="compras" class="module-section">
+
+            <div class="module-section-heading">
+
+                <h3>
+                    <i class="bi bi-cart3"></i>
+                    Compras y distribución
+                </h3>
+
+                <p>
+                    Consulta productos, realiza compras y
+                    rastrea tus pedidos.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Catálogo -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-shop"></i>
+                            </div>
+
+                            <h4>Catálogo de productos</h4>
+
+                            <p>
+                                Explora los productos disponibles,
+                                sus precios y calificaciones.
+                            </p>
+
+                            <a href="catalog.html"
+                            class="btn btn-success">
+
+                                Explorar catálogo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Carrito -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-cart3"></i>
+                            </div>
+
+                            <h4>Mi carrito</h4>
+
+                            <p>
+                                Consulta los productos seleccionados
+                                y registra nuevos pedidos.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalCarrito"
+                                    class="fw-bold text-success mb-1">
+                                    0
+                                </h2>
+
+                                <small class="text-muted">
+                                    Productos en el carrito
+                                </small>
+
+                            </div>
+
+                            <a href="orders.html"
+                            class="btn btn-outline-success">
+
+                                Ver carrito
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Historial de pedidos -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-clipboard-check"></i>
+                            </div>
+
+                            <h4>Mis pedidos</h4>
+
+                            <p>
+                                Consulta tu historial de compras,
+                                detalles y estados de pedidos.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalPedidos"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Pedidos realizados
+                                </small>
+
+                            </div>
+
+                            <a href="order-history.html"
+                            class="btn btn-outline-success">
+
+                                Ver mis pedidos
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Seguimiento de envíos -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-truck"></i>
+                            </div>
+
+                            <h4>Seguimiento de envíos</h4>
+
+                            <p>
+                                Consulta el estado de tus envíos,
+                                movimientos y fechas de entrega.
+                            </p>
+
+                            <a href="shipment-tracking.html"
+                            class="btn btn-outline-success">
+
+                                Rastrear envío
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Reseñas -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card modulo-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="modulo-icon">
+                                <i class="bi bi-star"></i>
+                            </div>
+
+                            <h4>Mis reseñas</h4>
+
+                            <p>
+                                Califica los productos comprados
+                                y administra tus comentarios.
+                            </p>
+
+                            <div class="my-3 p-3 bg-light rounded">
+
+                                <h2 id="totalResenas"
+                                    class="fw-bold text-success mb-1">
+                                    --
+                                </h2>
+
+                                <small class="text-muted">
+                                    Reseñas publicadas
+                                </small>
+
+                            </div>
+
+                            <a href="reviews.html"
+                            class="btn btn-outline-success">
+
+                                Ver mis reseñas
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
     <section class="seccion-info" id="nosotros">

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mis reseñas | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+
+    <link rel="stylesheet" href="css/purchases.css">
+
+</head>
+
+<body>
+
+   <nav class="navbar navbar-dark navbar-agro">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            🌱 AgroTrace CR
+        </a>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="catalog.html" class="btn btn-outline-light">
+
+                <i class="bi bi-shop"></i>
+
+                Catálogo
+
+            </a>
+
+            <a href="order-history.html" class="btn btn-light">
+
+                <i class="bi bi-clock-history"></i>
+
+                Mis pedidos
+
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                Volver al inicio
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+    <main class="container py-5">
+
+        <div class="purchase-heading mb-4">
+
+            <h1>
+
+                <i class="bi bi-star"></i>
+
+                Mis reseñas y calificaciones
+
+            </h1>
+
+            <p>
+                Comparte tu experiencia con los productos
+                que has comprado.
+            </p>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none"></div>
+
+        <!-- Estadísticas -->
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <div class="history-stat">
+
+                    <i class="bi bi-bag-check"></i>
+
+                    <h3 id="totalProductos">0</h3>
+
+                    <p>Productos comprados</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="history-stat">
+
+                    <i class="bi bi-star-fill"></i>
+
+                    <h3 id="totalResenas">0</h3>
+
+                    <p>Reseñas publicadas</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="history-stat">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    <h3 id="totalPendientes">0</h3>
+
+                    <p>Productos por calificar</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Filtros -->
+
+        <section class="purchase-panel mb-4">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-8">
+
+                    <label for="filtroResenas"
+                           class="form-label">
+
+                        Filtrar productos
+
+                    </label>
+
+                    <select id="filtroResenas"
+                            class="form-select">
+
+                        <option value="all">
+                            Todos los productos
+                        </option>
+
+                        <option value="pending">
+                            Pendientes de calificar
+                        </option>
+
+                        <option value="reviewed">
+                            Productos calificados
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button id="btnActualizar"
+                            class="btn btn-success w-100">
+
+                        <i class="bi bi-arrow-clockwise"></i>
+
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Sin productos -->
+
+        <section id="sinProductos"
+                 class="purchase-panel text-center d-none">
+
+            <i class="bi bi-star empty-icon"></i>
+
+            <h5>No hay productos para mostrar</h5>
+
+            <p class="text-muted">
+
+                Podrás calificar los productos de tus
+                pedidos entregados.
+
+            </p>
+
+        </section>
+
+        <!-- Listado de productos -->
+
+        <div id="listaResenas" class="row g-4"></div>
+
+    </main>
+
+    <!-- Modal para registrar y editar reseñas -->
+
+    <div class="modal fade"
+         id="modalResena"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <form id="formResena">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title"
+                            id="tituloModal">
+
+                            Calificar producto
+
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <h5 id="productoModal"></h5>
+
+                        <p class="text-muted"
+                           id="loteModal"></p>
+
+                        <label class="form-label">
+
+                            Calificación
+
+                        </label>
+
+                        <div id="selectorEstrellas"
+                             class="review-stars mb-2">
+
+                        </div>
+
+                        <p id="textoCalificacion"
+                           class="text-muted mb-4">
+
+                            Selecciona una calificación
+
+                        </p>
+
+                        <label for="comentario"
+                               class="form-label">
+
+                            Comentario
+
+                        </label>
+
+                        <textarea id="comentario"
+                                  class="form-control"
+                                  rows="5"
+                                  maxlength="1000"
+                                  placeholder="Cuéntanos tu experiencia..."></textarea>
+
+                        <div class="text-end mt-2">
+
+                            <small id="contadorComentario"
+                                   class="text-muted">
+
+                                0/1000
+
+                            </small>
+
+                        </div>
+
+                        <div id="mensajeModal"
+                             class="alert alert-danger d-none">
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+
+                            Cerrar
+
+                        </button>
+
+                        <button type="submit"
+                                id="btnGuardar"
+                                class="btn btn-success">
+
+                            Guardar reseña
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="js/reviews.js"></script>
+
+</body>
+
+</html>
