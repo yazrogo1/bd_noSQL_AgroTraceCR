@@ -12,7 +12,10 @@ import {
     configurarCertifications,
     configurarOrders,
     configurarShipments,
-    configurarReviews
+    configurarReviews,
+    configurarSensors,
+    configurarSensorReadings,
+    configurarQrScans
 } from "./config/validations.js";
 
 import usersRoutes from "./routes/users.routers.js";
@@ -74,6 +77,11 @@ async function iniciarServidor() {
         await configurarOrders();
         await configurarShipments();
         await configurarReviews();
+
+        // Integrante 4
+        await configurarSensors();
+        await configurarSensorReadings();
+        await configurarQrScans();
 
         app.listen(PORT, () => {
             console.log(

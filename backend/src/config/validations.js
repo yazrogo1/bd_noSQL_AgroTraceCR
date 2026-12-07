@@ -1,5 +1,11 @@
 
 import { getDB } from "./database.js";
+import {
+    PATRON_SERIE,
+    TIPOS_SENSOR,
+    UNIDADES_POR_TIPO,
+    UNIDADES_SENSOR
+} from "./monitoreo.js";
 
 export async function configurarValidaciones() {
 
@@ -931,4 +937,177 @@ export async function configurarReviews() {
     console.log(
         "Validaciones e índices de reviews configurados"
     );
+}
+
+// Integrante 4: sensors, sensorReadings y qrScans
+
+export async function configurarSensors() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "sensors", {
+        bsonType: "object",
+
+        required: [
+            "serialNumber",
+            "kind",
+            "unit",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        // Rechaza campos que no están en el modelo (_id debe listarse).
+        additionalProperties: false,
+
+        properties: {
+            _id: {
+                bsonType: "objectId"
+            },
+
+            serialNumber: {
+                bsonType: "string",
+                pattern: PATRON_SERIE
+            },
+
+            kind: {
+                enum: TIPOS_SENSOR
+            },
+
+            unit: {
+                enum: UNIDADES_SENSOR
+            },
+
+            farmId: {
+                bsonType: "objectId"
+            },
+
+            carrierId: {
+                bsonType: "objectId"
+            },
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        },
+
+        // Instalado en una finca o en un vehículo de transporte, nunca en ambos.
+        oneOf: [
+            {
+                required: ["farmId"],
+                not: { required: ["carrierId"] }
+            },
+            {
+                required: ["carrierId"],
+                not: { required: ["farmId"] }
+            }
+        ],
+
+        // La unidad debe corresponder a la magnitud que mide el sensor.
+        anyOf: Object.entries(UNIDADES_POR_TIPO).map(
+            ([tipo, unidades]) => ({
+                properties: {
+                    kind: { enum: [tipo] },
+                    unit: { enum: unidades }
+                }
+            })
+        )
+    });
+
+    await db.collection("sensors").createIndex(
+        { serialNumber: 1 },
+        { unique: true }
+    );
+
+    await db.collection("sensors").createIndex(
+        { farmId: 1 },
+        { partialFilterExpression: { farmId: { $exists: true } } }
+    );
+
+    await db.collection("sensors").createIndex(
+        { carrierId: 1 },
+        { partialFilterExpression: { carrierId: { $exists: true } } }
+    );
+
+    console.log("Validaciones e índices de sensors configurados");
+}
+
+// MongoDB rechaza 'validator' en colecciones de series de tiempo (create y
+// collMod), por eso sensorReadings y qrScans se validan en la API.
+async function aplicarSerieTiempo(db, nombre, timeseries) {
+
+    const [coleccion] = await db.listCollections({
+        name: nombre
+    }).toArray();
+
+    if (!coleccion) {
+        await db.createCollection(nombre, { timeseries });
+        return;
+    }
+
+    if (coleccion.type !== "timeseries") {
+        console.warn(
+            `La colección ${nombre} existe pero no es de series de tiempo; ` +
+            "elimínela para que el servidor la vuelva a crear"
+        );
+    }
+}
+
+export async function configurarSensorReadings() {
+
+    const db = getDB();
+
+    await aplicarSerieTiempo(db, "sensorReadings", {
+        timeField: "recordedAt",
+        metaField: "sensorId",
+        granularity: "minutes"
+    });
+
+    // Lecturas de un sensor en un rango de fechas.
+    await db.collection("sensorReadings").createIndex(
+        { sensorId: 1, recordedAt: 1 }
+    );
+
+    // Últimas lecturas de todos los sensores.
+    await db.collection("sensorReadings").createIndex(
+        { recordedAt: -1 }
+    );
+
+    console.log("Serie de tiempo e índices de sensorReadings configurados");
+}
+
+export async function configurarQrScans() {
+
+    const db = getDB();
+
+    await aplicarSerieTiempo(db, "qrScans", {
+        timeField: "scannedAt",
+        metaField: "lotId",
+        granularity: "seconds"
+    });
+
+    // Escaneos de un lote en un rango de fechas.
+    await db.collection("qrScans").createIndex(
+        { lotId: 1, scannedAt: 1 }
+    );
+
+    // Escaneos recientes de todos los lotes.
+    await db.collection("qrScans").createIndex(
+        { scannedAt: -1 }
+    );
+
+    // Estadísticas por tipo de dispositivo.
+    await db.collection("qrScans").createIndex(
+        { deviceType: 1, scannedAt: -1 }
+    );
+
+    // Ubicación opcional del escaneo (GeoJSON).
+    await db.collection("qrScans").createIndex(
+        { location: "2dsphere" }
+    );
+
+    console.log("Serie de tiempo e índices de qrScans configurados");
 }
