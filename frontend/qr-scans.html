@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Escaneos QR | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+    <link rel="stylesheet" href="css/monitoreo.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="sensors.html" class="btn btn-outline-light">
+                    <i class="bi bi-cpu"></i>
+                    Sensores
+                </a>
+
+                <a href="sensor-readings.html" class="btn btn-outline-light">
+                    <i class="bi bi-activity"></i>
+                    Lecturas
+                </a>
+
+                <a href="qr-scans.html" class="btn btn-light" aria-current="page">
+                    <i class="bi bi-qr-code-scan"></i>
+                    Escaneos QR
+                </a>
+
+                <a href="index.html" class="btn btn-outline-light">
+                    <i class="bi bi-house-door"></i>
+                    Inicio
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="module-hero mb-4">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-shield-check"></i>
+                    Trazabilidad
+                </span>
+
+                <h1>Escaneos de códigos QR</h1>
+
+                <p>
+                    Cada lote tiene un código QR que lleva a la página pública
+                    de su origen. Aquí ves cuántas veces se escanea, desde qué
+                    dispositivos y cuándo, sin guardar datos personales.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-qr-code-scan"></i>
+            </div>
+
+        </section>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-qr-code-scan"></i>
+                    </div>
+
+                    <span>Escaneos totales</span>
+                    <h2 id="totalEscaneos">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <span>Lotes escaneados</span>
+                    <h2 id="lotesEscaneados">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-blue">
+                        <i class="bi bi-geo"></i>
+                    </div>
+
+                    <span>Con ubicación</span>
+                    <h2 id="conUbicacion">—</h2>
+                    <small id="porcentajeUbicacion">&nbsp;</small>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-yellow">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+
+                    <span>Último escaneo</span>
+                    <h2 id="ultimoEscaneo" class="fs-5 mt-2">—</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none" role="status"></div>
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-lg-8">
+
+                <section class="panel-crud modern-panel h-100">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Escaneos por día</h3>
+                            <p>Días en hora de Costa Rica.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="grafico-pequeno">
+                        <canvas id="graficoDias" aria-label="Escaneos por día" role="img"></canvas>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <section class="panel-crud modern-panel h-100">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+
+                        <div>
+                            <h3>Dispositivos</h3>
+                            <p>Tipo de equipo usado al escanear.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="grafico-pequeno">
+                        <canvas id="graficoDispositivos" aria-label="Escaneos por dispositivo" role="img"></canvas>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-qr-code"></i>
+                </div>
+
+                <div>
+                    <h3>Códigos QR de los lotes</h3>
+                    <p>Descarga el código para la etiqueta o abre la página pública del lote.</p>
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle modern-table">
+
+                    <thead>
+                        <tr>
+                            <th>Lote</th>
+                            <th>Escaneos</th>
+                            <th>Último escaneo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaLotes"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+                    <h3 id="tituloFormulario">Registrar escaneo</h3>
+                    <p>Registro manual, por ejemplo desde una feria o un punto de venta.</p>
+                </div>
+
+            </div>
+
+            <form id="formulario">
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="lotId">Lote</label>
+                        <select id="lotId" class="form-select" required></select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="deviceType">Dispositivo</label>
+                        <select id="deviceType" class="form-select" required></select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="scannedAt">Fecha y hora</label>
+                        <input type="datetime-local" id="scannedAt" class="form-control" required>
+                    </div>
+
+                </div>
+
+                <div class="optional-section mb-4">
+
+                    <h6 class="form-section-title mb-2">
+                        <i class="bi bi-geo"></i>
+                        Ubicación (opcional)
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="latitud">Latitud</label>
+                            <input type="number" id="latitud" class="form-control"
+                                step="any" min="-90" max="90" placeholder="Ej. 9.9365">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="longitud">Longitud</label>
+                            <input type="number" id="longitud" class="form-control"
+                                step="any" min="-180" max="180" placeholder="Ej. -84.1416">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button type="submit" id="btnGuardar"
+                        class="btn btn-success modern-button">
+                        Guardar escaneo
+                    </button>
+
+                    <button type="button" id="btnLimpiar"
+                        class="btn btn-outline-secondary modern-button">
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel-crud modern-panel">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-list-ul"></i>
+                </div>
+
+                <div>
+                    <h3>Escaneos recientes</h3>
+                    <p>Los 100 más recientes según el filtro.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <select id="filtroLote" class="form-select" aria-label="Filtrar por lote"></select>
+                </div>
+
+                <div class="col-md-6">
+                    <select id="filtroDispositivo" class="form-select"
+                        aria-label="Filtrar por dispositivo"></select>
+                </div>
+
+            </div>
+
+            <div class="table-responsive tabla-desplazable">
+
+                <table class="table table-hover align-middle modern-table">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha y hora</th>
+                            <th>Lote</th>
+                            <th>Dispositivo</th>
+                            <th>Ubicación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEscaneos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="modal fade" id="modalQr" tabindex="-1" aria-labelledby="tituloQr" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloQr">Código QR</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body text-center">
+
+                    <img id="imagenQr" class="qr-codigo mb-3" alt="Código QR del lote">
+
+                    <p class="small text-muted text-break mb-0" id="enlaceQr"></p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <a id="descargarQr" class="btn btn-outline-success" download>
+                        <i class="bi bi-download"></i>
+                        Descargar
+                    </a>
+
+                    <a id="abrirQr" class="btn btn-success" target="_blank" rel="noopener">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        Abrir página pública
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="text-center py-4">
+
+        <i class="bi bi-leaf"></i>
+        AgroTrace CR
+
+        <p class="small text-muted mb-0">
+            Cultivando confianza, conectando productores.
+        </p>
+
+        <p class="small text-muted mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+
+    <script type="module" src="js/qr-scans.js"></script>
+
+</body>
+
+</html>

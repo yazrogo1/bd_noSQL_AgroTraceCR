@@ -1,0 +1,129 @@
+/* Sensores, lecturas, escaneos QR y página pública de trazabilidad */
+
+.stat-card small {
+    display: block;
+    color: var(--agro-muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.stat-blue {
+    background: #e6f0fa;
+    color: #2d6a9f;
+}
+
+.status-info {
+    background: #e6f0fa;
+    color: #2d6a9f;
+}
+
+/* Unidad a la derecha del campo: invierte las esquinas del estilo compartido */
+.modern-panel .input-unidad .form-control {
+    border-radius: 10px 0 0 10px;
+}
+
+.modern-panel .input-unidad .input-group-text {
+    border-radius: 0 10px 10px 0;
+    min-width: 56px;
+    justify-content: center;
+}
+
+.tabla-desplazable {
+    max-height: 440px;
+}
+
+.grafico {
+    position: relative;
+    height: 320px;
+}
+
+.grafico-pequeno {
+    position: relative;
+    height: 260px;
+}
+
+.grafico-vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--agro-muted);
+    font-size: 14px;
+}
+
+.ubicacion-opciones .btn {
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.qr-codigo {
+    width: 240px;
+    height: 240px;
+    image-rendering: pixelated;
+    border: 1px solid var(--agro-border);
+    border-radius: 14px;
+    padding: 8px;
+    background: white;
+}
+
+.trace-hero h1 span {
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+.trace-card {
+    height: 100%;
+}
+
+.trace-dato {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--agro-border);
+    font-size: 14px;
+}
+
+.trace-dato:last-child {
+    border-bottom: none;
+}
+
+.trace-dato span:first-child {
+    color: var(--agro-muted);
+}
+
+.trace-dato span:last-child {
+    font-weight: 600;
+    text-align: right;
+}
+
+.mapa-finca {
+    width: 100%;
+    height: 280px;
+    border: 0;
+    border-radius: 14px;
+}
+
+.condicion {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--agro-border);
+}
+
+.condicion:last-child {
+    border-bottom: none;
+}
+
+.condicion .stat-icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.condicion strong {
+    display: block;
+    color: var(--agro-green);
+    font-size: 20px;
+}

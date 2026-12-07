@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sensores | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+    <link rel="stylesheet" href="css/monitoreo.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="sensors.html" class="btn btn-light" aria-current="page">
+                    <i class="bi bi-cpu"></i>
+                    Sensores
+                </a>
+
+                <a href="sensor-readings.html" class="btn btn-outline-light">
+                    <i class="bi bi-activity"></i>
+                    Lecturas
+                </a>
+
+                <a href="qr-scans.html" class="btn btn-outline-light">
+                    <i class="bi bi-qr-code-scan"></i>
+                    Escaneos QR
+                </a>
+
+                <a href="index.html" class="btn btn-outline-light">
+                    <i class="bi bi-house-door"></i>
+                    Inicio
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="module-hero mb-4">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-broadcast"></i>
+                    Monitoreo IoT
+                </span>
+
+                <h1>Sensores</h1>
+
+                <p>
+                    Registra los sensores instalados en las fincas y en los
+                    camiones refrigerados, y revisa la última medición que
+                    envió cada uno.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-cpu"></i>
+            </div>
+
+        </section>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+
+                    <span>Sensores registrados</span>
+                    <h2 id="totalSensores">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+
+                    <span>En fincas</span>
+                    <h2 id="totalFincas">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-blue">
+                        <i class="bi bi-truck"></i>
+                    </div>
+
+                    <span>En transporte</span>
+                    <h2 id="totalTransporte">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-yellow">
+                        <i class="bi bi-activity"></i>
+                    </div>
+
+                    <span>Con lecturas</span>
+                    <h2 id="totalConLecturas">—</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none" role="status"></div>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+
+                    <h3 id="tituloFormulario">Registrar sensor</h3>
+
+                    <p>
+                        Cada sensor mide una sola magnitud y está en una finca
+                        o en un vehículo de transporte, nunca en ambos.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="formulario">
+
+                <h6 class="form-section-title">
+                    <i class="bi bi-info-circle"></i>
+                    Datos del sensor
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="serialNumber">
+                            Número de serie
+                        </label>
+
+                        <input
+                            type="text"
+                            id="serialNumber"
+                            class="form-control text-uppercase"
+                            placeholder="Ej. LE-TMP-00005"
+                            maxlength="40"
+                            pattern="[A-Za-z0-9][A-Za-z0-9\-]{2,39}"
+                            title="De 3 a 40 letras, números o guiones"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="kind">
+                            Magnitud que mide
+                        </label>
+
+                        <select id="kind" class="form-select" required></select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="unit">
+                            Unidad
+                        </label>
+
+                        <select id="unit" class="form-select" required></select>
+
+                    </div>
+
+                </div>
+
+                <div id="avisoLecturas" class="alert alert-warning small d-none">
+                    <i class="bi bi-lock"></i>
+                    Este sensor ya tiene lecturas: su magnitud y unidad no se
+                    pueden cambiar para no alterar el significado del historial.
+                </div>
+
+                <hr class="my-4">
+
+                <h6 class="form-section-title">
+                    <i class="bi bi-pin-map"></i>
+                    Ubicación
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <span class="form-label d-block">¿Dónde está instalado?</span>
+
+                        <div class="btn-group w-100 ubicacion-opciones" role="group">
+
+                            <input type="radio" class="btn-check" name="ubicacion"
+                                id="ubicacionFinca" value="farm" checked>
+                            <label class="btn btn-outline-success" for="ubicacionFinca">
+                                <i class="bi bi-geo-alt"></i>
+                                Finca
+                            </label>
+
+                            <input type="radio" class="btn-check" name="ubicacion"
+                                id="ubicacionTransporte" value="carrier">
+                            <label class="btn btn-outline-success" for="ubicacionTransporte">
+                                <i class="bi bi-truck"></i>
+                                Vehículo
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-8" id="grupoFinca">
+
+                        <label class="form-label" for="farmId">
+                            Finca
+                        </label>
+
+                        <select id="farmId" class="form-select"></select>
+
+                    </div>
+
+                    <div class="col-md-8 d-none" id="grupoTransporte">
+
+                        <label class="form-label" for="carrierId">
+                            Organización de transporte
+                        </label>
+
+                        <select id="carrierId" class="form-select"></select>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button type="submit" id="btnGuardar"
+                        class="btn btn-success modern-button">
+                        Guardar sensor
+                    </button>
+
+                    <button type="button" id="btnLimpiar"
+                        class="btn btn-outline-secondary modern-button">
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel-crud modern-panel">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-cpu"></i>
+                </div>
+
+                <div>
+
+                    <h3>Sensores registrados</h3>
+
+                    <p>
+                        Ubicación de cada sensor y su medición más reciente.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-8">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <input type="text" id="buscador" class="form-control"
+                            placeholder="Buscar por número de serie o ubicación...">
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <select id="filtroMagnitud" class="form-select"
+                        aria-label="Filtrar por magnitud"></select>
+
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle modern-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Número de serie</th>
+                            <th>Magnitud</th>
+                            <th>Ubicación</th>
+                            <th>Última lectura</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaSensores"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4">
+
+        <i class="bi bi-leaf"></i>
+        AgroTrace CR
+
+        <p class="small text-muted mb-0">
+            Cultivando confianza, conectando productores.
+        </p>
+
+        <p class="small text-muted mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+
+    </footer>
+
+    <script type="module" src="js/sensors.js"></script>
+
+</body>
+
+</html>
