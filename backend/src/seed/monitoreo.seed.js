@@ -318,7 +318,7 @@ function generarLecturas() {
             humedadSuelo += 7.5;
         }
 
-        humedadSuelo -= 0.06 + 0.05 * Math.max(ciclo, 0);
+        humedadSuelo -= 0.11 + 0.1 * Math.max(ciclo, 0);
 
         const luz = horaLocal >= 6 && horaLocal <= 17
             ? Math.sin((Math.PI * (horaLocal - 5.5)) / 12.5) *

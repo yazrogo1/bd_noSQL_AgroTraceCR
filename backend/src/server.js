@@ -27,6 +27,7 @@ import certificationsRoutes from "./routes/certifications.routers.js";
 import ordersRoutes from "./routes/orders.routers.js";
 import shipmentsRoutes from "./routes/shipments.routers.js";
 import reviewsRoutes from "./routes/reviews.routers.js";
+import sensorsRoutes from "./routes/sensors.routers.js";
 
 dotenv.config();
 
@@ -58,6 +59,7 @@ app.use("/api/certifications", certificationsRoutes);
 app.use("/api/orders", ordersRoutes);
 app.use("/api/shipments", shipmentsRoutes);
 app.use("/api/reviews", reviewsRoutes);
+app.use("/api/sensors", sensorsRoutes);
 
 async function iniciarServidor() {
     try {
