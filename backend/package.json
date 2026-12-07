@@ -9,6 +9,7 @@
     "test:sprint2": "node --test --test-reporter=spec tests/sprint2-sensors.test.js",
     "test:sprint3": "node --test --test-reporter=spec tests/sprint3-sensor-readings.test.js",
     "test:sprint4": "node --test --test-reporter=spec tests/sprint4-qr-scans.test.js",
+    "test:postman": "npx --yes newman@6 run postman/monitoreo.postman_collection.json",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed:monitoreo": "node src/seed/monitoreo.seed.js"
