@@ -1,0 +1,1050 @@
+{
+  "info": {
+    "_postman_id": "5b4db889-f022-582c-aa06-b981c415b3df",
+    "name": "AgroTraceCR · Monitoreo (sensors, sensorReadings, qrScans)",
+    "description": "Pruebas de la API del integrante 4. Requiere el servidor en ejecución y los datos de prueba (npm run seed:monitoreo). La colección limpia lo que crea.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Sensores (/api/sensors)",
+      "item": [
+        {
+          "name": "Listar sensores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 con la lista de sensores\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const sensores = pm.response.json();",
+                  "    pm.expect(sensores).to.be.an(\"array\").that.is.not.empty;",
+                  "    pm.expect(sensores[0]).to.include.keys(\"serialNumber\", \"kind\", \"unit\");",
+                  "});",
+                  "",
+                  "pm.test(\"Cada sensor está en una finca o en un vehículo, nunca en ambos\", () => {",
+                  "    pm.response.json().forEach(s => {",
+                  "        pm.expect(Boolean(s.farmId)).to.not.equal(Boolean(s.carrierId));",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensors"
+          }
+        },
+        {
+          "name": "Filtrar sensores por finca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Solo sensores de la finca indicada\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const finca = pm.collectionVariables.get(\"farmId\");",
+                  "    pm.response.json().forEach(s => pm.expect(s.farmId).to.equal(finca));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensors?farmId={{farmId}}"
+          }
+        },
+        {
+          "name": "Registrar sensor",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Número de serie distinto en cada corrida",
+                  "pm.collectionVariables.set(\"serial\", \"pm-tmp-\" + Date.now().toString().slice(-8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 y devuelve el ID del sensor\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "    const { id, mensaje } = pm.response.json();",
+                  "    pm.expect(id).to.match(/^[0-9a-f]{24}$/);",
+                  "    pm.expect(mensaje).to.equal(\"Sensor registrado correctamente\");",
+                  "    pm.collectionVariables.set(\"sensorId\", id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serialNumber\": \"{{serial}}\",\n  \"kind\": \"temperature\",\n  \"unit\": \"celsius\",\n  \"farmId\": \"{{farmId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar número de serie repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409 porque serialNumber tiene índice único\", () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json().mensaje).to.equal(\"Ya existe un sensor con ese número de serie\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serialNumber\": \"{{serial}}\",\n  \"kind\": \"temperature\",\n  \"unit\": \"celsius\",\n  \"farmId\": \"{{farmId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar unidad incompatible con la magnitud",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400: la luz se mide en lux\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json().mensaje).to.include(\"lux\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serialNumber\": \"PM-LUX-00001\",\n  \"kind\": \"light_intensity\",\n  \"unit\": \"celsius\",\n  \"farmId\": \"{{farmId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar sensor en finca y vehículo a la vez",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400: ubicación exclusiva\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serialNumber\": \"PM-HUM-00001\",\n  \"kind\": \"relative_humidity\",\n  \"unit\": \"percent\",\n  \"farmId\": \"{{farmId}}\",\n  \"carrierId\": \"{{carrierId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buscar sensor por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 con el número de serie normalizado a mayúsculas\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const sensor = pm.response.json();",
+                  "    pm.expect(sensor.serialNumber).to.equal(pm.collectionVariables.get(\"serial\").toUpperCase());",
+                  "    pm.expect(sensor.farm.name).to.be.a(\"string\");",
+                  "    pm.expect(sensor).to.not.have.property(\"lastReading\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensors/{{sensorId}}"
+          }
+        },
+        {
+          "name": "Mover sensor a un vehículo de transporte",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 al actualizar\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().mensaje).to.equal(\"Sensor actualizado correctamente\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensors/{{sensorId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carrierId\": \"{{carrierId}}\",\n  \"farmId\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Verificar el cambio de ubicación",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Tiene carrierId y ya no tiene farmId\", () => {",
+                  "    const sensor = pm.response.json();",
+                  "    pm.expect(sensor.carrierId).to.equal(pm.collectionVariables.get(\"carrierId\"));",
+                  "    pm.expect(sensor).to.not.have.property(\"farmId\");",
+                  "    pm.expect(sensor.carrier.tradeName).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensors/{{sensorId}}"
+          }
+        },
+        {
+          "name": "Impedir eliminar un sensor con lecturas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409: el sensor FS-TMP-00017 tiene lecturas\", () => {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sensors/{{sensorConLecturas}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Lecturas (/api/sensorReadings)",
+      "item": [
+        {
+          "name": "Registrar lectura",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"recordedAt\", new Date(Date.now() - 60 * 60000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 y devuelve el ID de la lectura\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.collectionVariables.set(\"readingId\", pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensorReadings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensorId\": \"{{sensorId}}\",\n  \"recordedAt\": \"{{recordedAt}}\",\n  \"value\": 21.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Registrar varias lecturas de un dispositivo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ahora = Date.now();",
+                  "[50, 40, 30].forEach((minutos, i) =>",
+                  "    pm.collectionVariables.set(`t${i + 1}`, new Date(ahora - minutos * 60000).toISOString()));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 con los tres IDs\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "    const { ids } = pm.response.json();",
+                  "    pm.expect(ids).to.have.lengthOf(3);",
+                  "    ids.forEach((id, i) => pm.collectionVariables.set(`lectura${i + 1}`, id));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensorReadings",
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  { \"sensorId\": \"{{sensorId}}\", \"recordedAt\": \"{{t1}}\", \"value\": 21.9 },\n  { \"sensorId\": \"{{sensorId}}\", \"recordedAt\": \"{{t2}}\", \"value\": 22.3 },\n  { \"sensorId\": \"{{sensorId}}\", \"recordedAt\": \"{{t3}}\", \"value\": 22.8 }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar valor fuera de rango",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400: un sensor en °C acepta de -40 a 85\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json().mensaje).to.include(\"fuera del rango\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensorReadings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensorId\": \"{{sensorId}}\",\n  \"value\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar lectura repetida del mismo instante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409: la serie de tiempo no tiene índice único, la API lo controla\", () => {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensorReadings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensorId\": \"{{sensorId}}\",\n  \"recordedAt\": \"{{recordedAt}}\",\n  \"value\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lecturas del sensor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Las 4 lecturas, de la más reciente a la más antigua\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const lecturas = pm.response.json();",
+                  "    pm.expect(lecturas).to.have.lengthOf(4);",
+                  "    pm.expect(lecturas.map(l => l.value)).to.eql([22.8, 22.3, 21.9, 21.5]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings?sensorId={{sensorId}}"
+          }
+        },
+        {
+          "name": "Estadísticas del sensor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Total, mínimo, máximo, promedio y último valor\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const [estadistica] = pm.response.json();",
+                  "    pm.expect(estadistica.totalLecturas).to.equal(4);",
+                  "    pm.expect(estadistica.minimo).to.equal(21.5);",
+                  "    pm.expect(estadistica.maximo).to.equal(22.8);",
+                  "    pm.expect(estadistica.promedio).to.be.closeTo(22.125, 0.01);",
+                  "    pm.expect(estadistica.ultimoValor).to.equal(22.8);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/stats?sensorId={{sensorId}}"
+          }
+        },
+        {
+          "name": "Serie por hora para el gráfico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Los puntos suman las 4 lecturas\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const { intervalo, puntos } = pm.response.json();",
+                  "    pm.expect(intervalo).to.equal(\"hour\");",
+                  "    pm.expect(puntos.reduce((total, p) => total + p.totalLecturas, 0)).to.equal(4);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/series?sensorId={{sensorId}}&interval=hour"
+          }
+        },
+        {
+          "name": "Corregir lectura",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 al corregir\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sensorReadings/{{readingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": 21.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Verificar la corrección",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mismo _id con el valor nuevo\", () => {",
+                  "    const lectura = pm.response.json();",
+                  "    pm.expect(lectura._id).to.equal(pm.collectionVariables.get(\"readingId\"));",
+                  "    pm.expect(lectura.value).to.equal(21);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/{{readingId}}"
+          }
+        },
+        {
+          "name": "Eliminar lectura",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 al eliminar\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/{{readingId}}"
+          }
+        },
+        {
+          "name": "Confirmar que la lectura ya no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/{{readingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Escaneos QR (/api/qrScans)",
+      "item": [
+        {
+          "name": "Trazabilidad pública del lote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 con el origen del lote\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const lote = pm.response.json();",
+                  "    pm.expect(lote.lotCode).to.equal(\"AT-2026-000123\");",
+                  "    pm.expect(lote.farm.name).to.equal(\"Finca La Esperanza\");",
+                  "    pm.expect(lote.crop.commonName).to.equal(\"Aguacate\");",
+                  "    pm.expect(lote.farmSensors).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"No expone precio, token ni datos de contacto\", () => {",
+                  "    const texto = pm.response.text();",
+                  "    [\"unitPrice\", \"qrToken\", \"email\", \"phone\", \"passwordHash\"].forEach(campo =>",
+                  "        pm.expect(texto).to.not.include(`\"${campo}\"`));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/qrScans/trace/{{qrToken}}"
+          }
+        },
+        {
+          "name": "Registrar escaneo con el código QR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 y devuelve el ID del escaneo\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.collectionVariables.set(\"scanId\", pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/qrScans",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"qrToken\": \"{{qrToken}}\",\n  \"deviceType\": \"mobile\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar tipo de dispositivo inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400: mobile, tablet, desktop o unknown\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/qrScans",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lotId\": \"{{lotId}}\",\n  \"deviceType\": \"watch\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Escaneos recientes del lote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Máximo 5, todos del lote y el más reciente primero\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const escaneos = pm.response.json();",
+                  "    pm.expect(escaneos.length).to.be.at.most(5);",
+                  "    escaneos.forEach(e => pm.expect(e.lotId).to.equal(pm.collectionVariables.get(\"lotId\")));",
+                  "    pm.expect(escaneos[0]._id).to.equal(pm.collectionVariables.get(\"scanId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/qrScans?lotId={{lotId}}&limit=5"
+          }
+        },
+        {
+          "name": "Estadísticas de escaneos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Los totales por dispositivo, lote y día cuadran\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const datos = pm.response.json();",
+                  "    const suma = lista => lista.reduce((total, x) => total + x.totalEscaneos, 0);",
+                  "    pm.expect(suma(datos.porDispositivo)).to.equal(datos.totalEscaneos);",
+                  "    pm.expect(suma(datos.porLote)).to.equal(datos.totalEscaneos);",
+                  "    pm.expect(suma(datos.porDia)).to.equal(datos.totalEscaneos);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/qrScans/stats"
+          }
+        },
+        {
+          "name": "Corregir escaneo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 al corregir\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/qrScans/{{scanId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceType\": \"tablet\",\n  \"location\": {\n    \"type\": \"Point\",\n    \"coordinates\": [\n      -84.08,\n      9.93\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Verificar escaneo corregido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Tableta con ubicación y sin datos personales\", () => {",
+                  "    const escaneo = pm.response.json();",
+                  "    pm.expect(escaneo.deviceType).to.equal(\"tablet\");",
+                  "    pm.expect(escaneo.location.coordinates).to.eql([-84.08, 9.93]);",
+                  "    pm.expect(Object.keys(escaneo).sort()).to.eql([\"_id\", \"deviceType\", \"location\", \"lotId\", \"scannedAt\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/qrScans/{{scanId}}"
+          }
+        },
+        {
+          "name": "Eliminar escaneo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 al eliminar\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/qrScans/{{scanId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Limpieza",
+      "item": [
+        {
+          "name": "Eliminar lectura 1 del lote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/{{lectura1}}"
+          }
+        },
+        {
+          "name": "Eliminar lectura 2 del lote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/{{lectura2}}"
+          }
+        },
+        {
+          "name": "Eliminar lectura 3 del lote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sensorReadings/{{lectura3}}"
+          }
+        },
+        {
+          "name": "Eliminar sensor de prueba (ya sin lecturas)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 al eliminar\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sensors/{{sensorId}}"
+          }
+        },
+        {
+          "name": "Confirmar que el sensor ya no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sensors/{{sensorId}}"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "farmId",
+      "value": "6991d3b8560d3f9414000005"
+    },
+    {
+      "key": "carrierId",
+      "value": "69b04000560d3f9414000002"
+    },
+    {
+      "key": "lotId",
+      "value": "6ae2010c560d3f941400000b"
+    },
+    {
+      "key": "qrToken",
+      "value": "q3Zr8KfT0bWm1xYp4LsN7A"
+    },
+    {
+      "key": "sensorConLecturas",
+      "value": "69b2f818560d3f9414000003"
+    }
+  ]
+}

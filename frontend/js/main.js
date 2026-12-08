@@ -33,6 +33,21 @@ async function cargarDashboard() {
         [
             `reviews?buyerId=${BUYER_ID}`,
             "totalResenas"
+        ],
+
+        ["sensors", "totalSensores"],
+
+        // Lecturas y escaneos se cuentan con sus estadísticas, no listándolos
+        [
+            "sensorReadings/stats",
+            "totalLecturas",
+            datos => datos.reduce((total, s) => total + s.totalLecturas, 0)
+        ],
+
+        [
+            "qrScans/stats",
+            "totalEscaneos",
+            datos => datos.totalEscaneos
         ]
 
     ];
@@ -67,7 +82,7 @@ async function cargarDashboard() {
 
     await Promise.all(
 
-        modulos.map(async ([ruta, id]) => {
+        modulos.map(async ([ruta, id, contar = datos => datos.length]) => {
 
             const elemento =
                 document.getElementById(id);
@@ -76,7 +91,7 @@ async function cargarDashboard() {
 
                 const datos = await api.consultar(ruta);
 
-                elemento.textContent = datos.length;
+                elemento.textContent = contar(datos);
 
             } catch (error) {
 

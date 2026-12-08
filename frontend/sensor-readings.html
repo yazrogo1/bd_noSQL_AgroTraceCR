@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lecturas de sensores | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+    <link rel="stylesheet" href="css/monitoreo.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="sensors.html" class="btn btn-outline-light">
+                    <i class="bi bi-cpu"></i>
+                    Sensores
+                </a>
+
+                <a href="sensor-readings.html" class="btn btn-light" aria-current="page">
+                    <i class="bi bi-activity"></i>
+                    Lecturas
+                </a>
+
+                <a href="qr-scans.html" class="btn btn-outline-light">
+                    <i class="bi bi-qr-code-scan"></i>
+                    Escaneos QR
+                </a>
+
+                <a href="index.html" class="btn btn-outline-light">
+                    <i class="bi bi-house-door"></i>
+                    Inicio
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="module-hero mb-4">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-graph-up"></i>
+                    Serie de tiempo
+                </span>
+
+                <h1>Lecturas de sensores</h1>
+
+                <p>
+                    Consulta cómo cambian la temperatura, la humedad y la luz
+                    en las fincas y durante el transporte, y registra o corrige
+                    mediciones.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-activity"></i>
+            </div>
+
+        </section>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-lg-4">
+
+                    <label class="form-label" for="sensorId">Sensor</label>
+                    <select id="sensorId" class="form-select"></select>
+
+                </div>
+
+                <div class="col-sm-4 col-lg-2">
+
+                    <label class="form-label" for="intervalo">Agrupar</label>
+
+                    <select id="intervalo" class="form-select">
+                        <option value="hour">Por hora</option>
+                        <option value="day">Por día</option>
+                    </select>
+
+                </div>
+
+                <div class="col-sm-4 col-lg-2">
+
+                    <label class="form-label" for="desde">Desde</label>
+                    <input type="datetime-local" id="desde" class="form-control">
+
+                </div>
+
+                <div class="col-sm-4 col-lg-2">
+
+                    <label class="form-label" for="hasta">Hasta</label>
+                    <input type="datetime-local" id="hasta" class="form-control">
+
+                </div>
+
+                <div class="col-lg-2 d-flex gap-2">
+
+                    <button type="button" id="btnConsultar"
+                        class="btn btn-success modern-button flex-grow-1">
+                        Consultar
+                    </button>
+
+                    <button type="button" id="btnRestablecer"
+                        class="btn btn-outline-secondary modern-button"
+                        title="Últimos 7 días con datos">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-broadcast"></i>
+                    </div>
+
+                    <span>Última lectura</span>
+                    <h2 id="ultimoValor">—</h2>
+                    <small id="ultimaFecha">&nbsp;</small>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+
+                    <span>Promedio del período</span>
+                    <h2 id="promedio">—</h2>
+                    <small id="totalLecturas">&nbsp;</small>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-blue">
+                        <i class="bi bi-arrow-down"></i>
+                    </div>
+
+                    <span>Mínimo del período</span>
+                    <h2 id="minimo">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-red">
+                        <i class="bi bi-arrow-up"></i>
+                    </div>
+
+                    <span>Máximo del período</span>
+                    <h2 id="maximo">—</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none" role="status"></div>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+
+                <div>
+
+                    <h3>Comportamiento en el tiempo</h3>
+                    <p id="descripcionPeriodo">Seleccione un sensor.</p>
+
+                </div>
+
+            </div>
+
+            <div class="grafico">
+                <canvas id="grafico" aria-label="Gráfico de lecturas del sensor" role="img"></canvas>
+                <div id="graficoVacio" class="grafico-vacio d-none">
+                    No hay lecturas en el período seleccionado.
+                </div>
+            </div>
+
+        </section>
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <section class="panel-crud modern-panel h-100">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="bi bi-plus-circle"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 id="tituloFormulario">Registrar lectura</h3>
+                            <p>Medición manual del sensor seleccionado.</p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="formulario">
+
+                        <div class="mb-3">
+
+                            <label class="form-label" for="value">Valor medido</label>
+
+                            <div class="input-group input-unidad">
+
+                                <input type="number" id="value" class="form-control"
+                                    step="any" required>
+
+                                <span class="input-group-text" id="simboloUnidad">—</span>
+
+                            </div>
+
+                            <div class="form-text" id="rangoValor"></div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label" for="recordedAt">Fecha y hora</label>
+                            <input type="datetime-local" id="recordedAt" class="form-control" required>
+
+                        </div>
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <button type="submit" id="btnGuardar"
+                                class="btn btn-success modern-button">
+                                Guardar lectura
+                            </button>
+
+                            <button type="button" id="btnLimpiar"
+                                class="btn btn-outline-secondary modern-button">
+                                Limpiar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <section class="panel-crud modern-panel h-100">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="bi bi-list-ul"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Lecturas del período</h3>
+                            <p>Las 200 más recientes, de la más nueva a la más antigua.</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive tabla-desplazable">
+
+                        <table class="table table-hover align-middle modern-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Fecha y hora</th>
+                                    <th>Valor</th>
+                                    <th>Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaLecturas"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="text-center py-4">
+
+        <i class="bi bi-leaf"></i>
+        AgroTrace CR
+
+        <p class="small text-muted mb-0">
+            Cultivando confianza, conectando productores.
+        </p>
+
+        <p class="small text-muted mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+
+    <script type="module" src="js/sensor-readings.js"></script>
+
+</body>
+
+</html>

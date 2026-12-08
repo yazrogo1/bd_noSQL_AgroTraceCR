@@ -12,7 +12,10 @@ import {
     configurarCertifications,
     configurarOrders,
     configurarShipments,
-    configurarReviews
+    configurarReviews,
+    configurarSensors,
+    configurarSensorReadings,
+    configurarQrScans
 } from "./config/validations.js";
 
 import usersRoutes from "./routes/users.routers.js";
@@ -24,6 +27,9 @@ import certificationsRoutes from "./routes/certifications.routers.js";
 import ordersRoutes from "./routes/orders.routers.js";
 import shipmentsRoutes from "./routes/shipments.routers.js";
 import reviewsRoutes from "./routes/reviews.routers.js";
+import sensorsRoutes from "./routes/sensors.routers.js";
+import sensorReadingsRoutes from "./routes/sensorReadings.routers.js";
+import qrScansRoutes from "./routes/qrScans.routers.js";
 
 dotenv.config();
 
@@ -55,6 +61,9 @@ app.use("/api/certifications", certificationsRoutes);
 app.use("/api/orders", ordersRoutes);
 app.use("/api/shipments", shipmentsRoutes);
 app.use("/api/reviews", reviewsRoutes);
+app.use("/api/sensors", sensorsRoutes);
+app.use("/api/sensorReadings", sensorReadingsRoutes);
+app.use("/api/qrScans", qrScansRoutes);
 
 async function iniciarServidor() {
     try {
@@ -74,6 +83,11 @@ async function iniciarServidor() {
         await configurarOrders();
         await configurarShipments();
         await configurarReviews();
+
+        // Integrante 4
+        await configurarSensors();
+        await configurarSensorReadings();
+        await configurarQrScans();
 
         app.listen(PORT, () => {
             console.log(
