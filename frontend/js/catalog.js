@@ -1,5 +1,10 @@
 import { api } from "./api.js";
 
+import {
+    agregarProducto,
+    contarProductos
+} from "./cart.js";
+
 const campo = id => document.getElementById(id);
 
 let productos = [];
@@ -82,6 +87,32 @@ function certificacionVigente(certificacion) {
         new Date(certificacion.expiresAt).getTime() >= fechaActual;
 }
 
+async function cargarCalificaciones() {
+
+    await Promise.all(
+
+        productos.map(async producto => {
+
+            try {
+
+                producto.calificaciones =
+                    await api.consultar(
+                        `reviews/lot/${producto._id}/stats`
+                    );
+
+            } catch (error) {
+
+                producto.calificaciones = null;
+
+                console.error(
+                    "Error consultando calificaciones:",
+                    error
+                );
+            }
+        })
+    );
+}
+
 async function cargarProductos() {
 
     try {
@@ -131,6 +162,8 @@ async function cargarProductos() {
                     imagen: obtenerImagen(cultivo?.commonName)
                 };
             });
+
+        await cargarCalificaciones();
 
         cargarCategorias();
 
@@ -205,6 +238,115 @@ function filtrarProductos() {
     return resultado;
 }
 
+function actualizarContadorCarrito() {
+
+    campo("contadorCarrito").textContent =
+        contarProductos();
+}
+
+function agregarAlCarrito(producto) {
+
+    try {
+
+        agregarProducto(producto);
+
+        actualizarContadorCarrito();
+
+        campo("mensaje").className =
+            "alert alert-success";
+
+        campo("mensaje").textContent =
+            producto.nombre + " agregado al carrito correctamente.";
+
+    } catch (error) {
+
+        campo("mensaje").className =
+            "alert alert-danger";
+
+        campo("mensaje").textContent =
+            error.message;
+    }
+}
+
+function generarCalificacion(producto) {
+
+    const stats = producto.calificaciones;
+
+    if (!stats) {
+
+        return `
+            <div class="product-rating">
+
+                <span class="product-rating-text">
+                    Calificación no disponible
+                </span>
+
+            </div>
+        `;
+    }
+
+    if (stats.totalResenas === 0) {
+
+        return `
+            <div class="product-rating">
+
+                <span class="product-rating-empty">
+                    ☆☆☆☆☆
+                </span>
+
+                <span class="product-rating-text">
+                    Sin calificaciones
+                </span>
+
+            </div>
+        `;
+    }
+
+    const promedio = Number(stats.promedio);
+
+    let estrellas = "";
+
+    for (let i = 1; i <= 5; i++) {
+
+        if (promedio >= i) {
+
+            estrellas += '<i class="bi bi-star-fill"></i>';
+
+        } else if (promedio >= i - 0.5) {
+
+            estrellas += '<i class="bi bi-star-half"></i>';
+
+        } else {
+
+            estrellas += '<i class="bi bi-star"></i>';
+        }
+    }
+
+    return `
+
+        <div class="product-rating">
+
+            <span class="product-rating-stars">
+
+                ${estrellas}
+
+            </span>
+
+            <span class="product-rating-text">
+
+                ${promedio.toFixed(1)}/5
+
+                (${stats.totalResenas}
+                ${stats.totalResenas === 1
+                    ? "reseña"
+                    : "reseñas"})
+
+            </span>
+
+        </div>
+    `;
+}
+
 function mostrarProductos() {
 
     const resultado = filtrarProductos();
@@ -260,6 +402,8 @@ function mostrarProductos() {
                         ${escapar(producto.variety ?? producto.categoria)}
                     </p>
 
+                    ${generarCalificacion(producto)}
+
                     <div class="product-farm">
                         <i class="bi bi-geo-alt"></i>
                         ${escapar(producto.finca)}
@@ -285,6 +429,14 @@ function mostrarProductos() {
                         </button>
 
                     </div>
+                    <button type="button"
+                        class="btn btn-success w-100 mt-3 btn-agregar">
+
+                    <i class="bi bi-cart-plus"></i>
+
+                    Agregar al carrito
+
+                </button>
 
                 </div>
 
@@ -300,6 +452,16 @@ function mostrarProductos() {
         columna.querySelector(".product-button")
             .addEventListener("click", () => {
                 mostrarDetalle(producto);
+            });
+
+            const botonAgregar = columna.querySelector(".btn-agregar");
+
+            botonAgregar.disabled =
+                Number(producto.availableQuantity) < 1;
+
+            botonAgregar.addEventListener("click", () => {
+
+                agregarAlCarrito(producto);
             });
 
         contenedor.appendChild(columna);
@@ -372,6 +534,28 @@ function mostrarDetalle(producto) {
 
             ${crearDetalle("Estado", "Disponible")}
 
+            ${crearDetalle(
+                "Calificación promedio",
+
+                !producto.calificaciones
+
+                    ? "No disponible"
+
+                    : producto.calificaciones.totalResenas > 0
+
+                        ? `${Number(
+                            producto.calificaciones.promedio
+                        ).toFixed(1)}/5`
+
+                        : "Sin calificaciones"
+            )}
+
+            ${crearDetalle(
+                "Cantidad de reseñas",
+                producto.calificaciones?.totalResenas
+                    ?? "No disponible"
+            )}
+
             ${atributos}
 
         </div>
@@ -429,3 +613,4 @@ campo("btnLimpiar").addEventListener("click", () => {
 });
 
 cargarProductos();
+actualizarContadorCarrito();
