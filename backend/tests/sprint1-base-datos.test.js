@@ -231,6 +231,19 @@ describe("Sprint 1 · Base de datos de sensors, sensorReadings y qrScans", () =>
         assert.ok(
             await db.collection("organizations").findOne({ _id: IDS.transportista })
         );
+
+        // Comprador fijo de las pantallas de compras (BUYER_ID de frontend/js/main.js)
+        // y chofer del primer avance, necesario para registrar envíos.
+        const compradora = await db.collection("users").findOne({
+            _id: new ObjectId("6b1496021575296108bb8af6")
+        });
+        const chofer = await db.collection("users").findOne({ _id: IDS.chofer });
+
+        assert.equal(compradora.role, "buyer");
+        assert.equal(compradora.status, "active");
+        assert.ok(compradora.organizationId.equals(IDS.restaurante));
+        assert.equal(chofer.role, "carrier");
+        assert.ok(chofer.organizationId.equals(IDS.transportista));
     });
 
     test("toda lectura apunta a un sensor existente y respeta el rango de su unidad", async () => {

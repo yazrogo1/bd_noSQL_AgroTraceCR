@@ -28,6 +28,10 @@ export const IDS = {
     productora: oid("6990bcd0560d3f9414000004"),
     certificadora: oid("695bd1f0560d3f9414000001"),
     transportista: oid("69b04000560d3f9414000002"),
+    chofer: oid("69b16750560d3f941400000a"),
+    restaurante: oid("6a874eb0560d3f9414000008"),
+    // Comprador fijo de las pantallas de compras (BUYER_ID en frontend/js/main.js)
+    compradora: oid("6b1496021575296108bb8af6"),
     finca: oid("6991d3b8560d3f9414000005"),
     cultivo: oid("6957b340560d3f9414000007"),
     certificacion: oid("6998817c560d3f9414000006"),
@@ -42,29 +46,87 @@ export const IDS = {
     escaneoEjemplo: oid("6ae54060560d3f9414000010")
 };
 
-// Documentos de otros módulos a los que hacen referencia los sensores y escaneos.
+// Documentos de otros módulos: los que referencian sensores y escaneos, y el
+// comprador y el chofer que necesitan las pantallas de compras y los envíos.
 // Solo se insertan si no existen, para no sobrescribir datos de otros integrantes.
 function documentosReferencia(passwordHash) {
 
     return {
-        users: [{
-            _id: IDS.productora,
-            role: "producer",
-            firstName: "Ana",
-            middleName: "Lucía",
-            firstSurname: "Mora",
-            secondSurname: "Vargas",
-            idType: "national_id",
-            idNumber: "109870654",
-            email: "ana.mora@example.com",
-            phone: { countryCode: "506", number: "88887777" },
-            passwordHash,
-            status: "active",
-            createdAt: fecha("2026-02-14T18:20:00Z"),
-            updatedAt: fecha("2026-02-14T18:20:00Z")
-        }],
+        users: [
+            {
+                _id: IDS.productora,
+                role: "producer",
+                firstName: "Ana",
+                middleName: "Lucía",
+                firstSurname: "Mora",
+                secondSurname: "Vargas",
+                idType: "national_id",
+                idNumber: "109870654",
+                email: "ana.mora@example.com",
+                phone: { countryCode: "506", number: "88887777" },
+                passwordHash,
+                status: "active",
+                createdAt: fecha("2026-02-14T18:20:00Z"),
+                updatedAt: fecha("2026-02-14T18:20:00Z")
+            },
+            {
+                _id: IDS.chofer,
+                role: "carrier",
+                firstName: "José",
+                middleName: "Pablo",
+                firstSurname: "Chaves",
+                secondSurname: "Arias",
+                idType: "national_id",
+                idNumber: "206540321",
+                email: "jose.chaves@example.com",
+                phone: { countryCode: "506", number: "88104455" },
+                passwordHash,
+                organizationId: IDS.transportista,
+                status: "active",
+                createdAt: fecha("2026-03-11T13:00:00Z"),
+                updatedAt: fecha("2026-03-11T13:00:00Z")
+            },
+            {
+                _id: IDS.compradora,
+                role: "buyer",
+                firstName: "Laura",
+                firstSurname: "Vargas",
+                secondSurname: "Solís",
+                idType: "national_id",
+                idNumber: "115230487",
+                email: "laura.vargas@example.com",
+                phone: { countryCode: "506", number: "87012233" },
+                passwordHash,
+                organizationId: IDS.restaurante,
+                status: "active",
+                createdAt: fecha("2026-12-05T22:53:54Z"),
+                updatedAt: fecha("2026-12-05T22:53:54Z")
+            }
+        ],
 
         organizations: [
+            {
+                _id: IDS.restaurante,
+                type: "restaurant",
+                legalName: "Sabores del Valle S.A.",
+                tradeName: "Sabores del Valle",
+                legalId: "3101123456",
+                email: "compras.saboresdelvalle@example.com",
+                phone: { countryCode: "506", number: "22281234" },
+                address: {
+                    province: "San José",
+                    canton: "Escazú",
+                    district: "San Rafael",
+                    addressLine: "Frente al parque central, local 4",
+                    postalCode: "10203"
+                },
+                location: {
+                    type: "Point",
+                    coordinates: [-84.1416, 9.9365]
+                },
+                createdAt: fecha("2026-08-20T19:00:00Z"),
+                updatedAt: fecha("2026-08-20T19:00:00Z")
+            },
             {
                 _id: IDS.certificadora,
                 type: "company",
