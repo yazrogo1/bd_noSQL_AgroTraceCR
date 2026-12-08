@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Catálogo agrícola | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+    <link rel="stylesheet" href="css/catalog.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                <i class="bi bi-house-door"></i>
+                Inicio
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="catalog-hero">
+
+            <div class="catalog-hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-leaf"></i>
+                    Del campo costarricense
+                </span>
+
+                <h1>
+                    Del productor<br>
+                    directamente a ti.
+                </h1>
+
+                <p>
+                    Descubre productos agrícolas costarricenses,
+                    conoce su origen y conecta con productores locales.
+                </p>
+
+                <a href="#productos" class="catalog-hero-button">
+                    Explorar productos
+                    <i class="bi bi-arrow-down"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="row g-3 my-4">
+
+            <div class="col-md-4">
+
+                <div class="catalog-benefit">
+
+                    <div class="benefit-icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+
+                    <div>
+                        <h5>Producción local</h5>
+                        <p>Productos de fincas costarricenses.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="catalog-benefit">
+
+                    <div class="benefit-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h5>Calidad certificada</h5>
+                        <p>Consulta las certificaciones disponibles.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="catalog-benefit">
+
+                    <div class="benefit-icon">
+                        <i class="bi bi-qr-code"></i>
+                    </div>
+
+                    <div>
+                        <h5>Trazabilidad agrícola</h5>
+                        <p>Conoce el origen de cada lote.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="productos" class="catalog-section">
+
+            <div class="catalog-section-heading">
+
+                <div>
+
+                    <span class="catalog-eyebrow">
+                        MERCADO AGRÍCOLA
+                    </span>
+
+                    <h2>Explora nuestros productos</h2>
+
+                    <p>
+                        Encuentra productos disponibles de productores locales.
+                    </p>
+
+                </div>
+
+                <span class="results-badge">
+                    <i class="bi bi-grid"></i>
+                    <span id="totalProductos">0 productos</span>
+                </span>
+
+            </div>
+
+            <div id="mensaje" class="alert d-none"></div>
+
+            <div class="catalog-filters mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-5">
+
+                        <label for="buscador" class="form-label">
+                            Buscar producto
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input
+                                type="text"
+                                id="buscador"
+                                class="form-control"
+                                placeholder="Café, frutas, vegetales..."
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+
+                        <label for="filtroCategoria" class="form-label">
+                            Categoría
+                        </label>
+
+                        <select id="filtroCategoria" class="form-select">
+
+                            <option value="">
+                                Todas las categorías
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+
+                        <label for="ordenPrecio" class="form-label">
+                            Ordenar por
+                        </label>
+
+                        <select id="ordenPrecio" class="form-select">
+
+                            <option value="recent">
+                                Más recientes
+                            </option>
+
+                            <option value="asc">
+                                Menor precio
+                            </option>
+
+                            <option value="desc">
+                                Mayor precio
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-1 d-flex align-items-end">
+
+                        <button
+                            type="button"
+                            id="btnLimpiar"
+                            class="btn btn-outline-secondary w-100"
+                            title="Limpiar filtros"
+                            aria-label="Limpiar filtros"
+                        >
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-check mt-3">
+
+                    <input
+                        type="checkbox"
+                        id="soloCertificados"
+                        class="form-check-input"
+                    >
+
+                    <label
+                        for="soloCertificados"
+                        class="form-check-label"
+                    >
+                        Mostrar únicamente productos con certificaciones vigentes
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div id="listaProductos" class="row g-4"></div>
+
+            <div id="sinProductos" class="catalog-empty d-none">
+
+                <i class="bi bi-basket"></i>
+
+                <h4>No encontramos productos</h4>
+
+                <p>
+                    Intenta cambiar los filtros o realizar otra búsqueda.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div
+        class="modal fade"
+        id="detalleProducto"
+        tabindex="-1"
+        aria-labelledby="detalleTitulo"
+        aria-hidden="true"
+    >
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content catalog-modal">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="detalleTitulo">
+                        Detalles del producto
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+
+                </div>
+
+                <div class="modal-body" id="detalleContenido"></div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Cerrar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="catalog-footer">
+
+        <div class="container text-center">
+
+            <i class="bi bi-leaf"></i>
+
+            <h5>AgroTrace CR</h5>
+
+            <p>
+                Cultivando confianza, conectando productores.
+            </p>
+
+            <span>
+                Agricultura costarricense · Calidad · Trazabilidad
+            </span>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="js/catalog.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cultivos | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                <i class="bi bi-house-door"></i>
+                Inicio
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="module-hero mb-4">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-flower1"></i>
+                    Diversidad agrícola
+                </span>
+
+                <h1>Gestión de cultivos</h1>
+
+                <p>
+                    Administra la diversidad agrícola costarricense,
+                    registra cultivos y define sus características
+                    para garantizar una mejor trazabilidad.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-flower1"></i>
+            </div>
+
+        </section>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-flower1"></i>
+                    </div>
+
+                    <span>Cultivos registrados</span>
+                    <h2 id="totalCultivos">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-yellow">
+                        <i class="bi bi-grid"></i>
+                    </div>
+
+                    <span>Categorías agrícolas</span>
+                    <h2 id="totalCategorias">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-sliders"></i>
+                    </div>
+
+                    <span>Atributos personalizados</span>
+                    <h2 id="totalAtributos">—</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none" role="status"></div>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+
+                    <h3 id="tituloFormulario">
+                        Registrar cultivo
+                    </h3>
+
+                    <p>
+                        Completa la información y las características del cultivo.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="formulario">
+
+                <h6 class="form-section-title">
+
+                    <i class="bi bi-info-circle"></i>
+                    Información general
+
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="commonName">
+                            Nombre común
+                        </label>
+
+                        <input
+                            id="commonName"
+                            class="form-control"
+                            placeholder="Ej. Café"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="scientificName">
+                            Nombre científico
+                        </label>
+
+                        <input
+                            id="scientificName"
+                            class="form-control"
+                            placeholder="Ej. Coffea arabica"
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="category">
+                            Categoría
+                        </label>
+
+                        <input
+                            id="category"
+                            class="form-control"
+                            placeholder="Ej. Granos"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="optional-section mb-4">
+
+                    <h6 class="form-section-title mb-2">
+
+                        <i class="bi bi-sliders"></i>
+                        Atributos personalizados
+
+                    </h6>
+
+                    <p class="text-muted small mb-4">
+                        Define características específicas del cultivo,
+                        como altitud, humedad, tamaño o nivel de maduración.
+                        Estos atributos podrán utilizarse al registrar los lotes.
+                    </p>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+
+                            <label class="form-label" for="attributeName">
+                                Nombre del atributo
+                            </label>
+
+                            <input
+                                id="attributeName"
+                                class="form-control"
+                                placeholder="Ej. Altitud"
+                            >
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <label class="form-label" for="attributeType">
+                                Tipo de dato
+                            </label>
+
+                            <select id="attributeType" class="form-select">
+
+                                <option value="string">Texto</option>
+                                <option value="number">Número</option>
+                                <option value="boolean">Verdadero/Falso</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <label class="form-label" for="attributeUnit">
+                                Unidad de medida
+                            </label>
+
+                            <input
+                                id="attributeUnit"
+                                class="form-control"
+                                placeholder="Ej. msnm"
+                            >
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <label class="form-label" for="attributeRequired">
+                                Obligatorio
+                            </label>
+
+                            <select id="attributeRequired" class="form-select">
+
+                                <option value="false">No</option>
+                                <option value="true">Sí</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        id="btnAgregarAtributo"
+                        type="button"
+                        class="btn btn-outline-success modern-button mt-3"
+                    >
+
+                        <i class="bi bi-plus-lg"></i>
+                        Agregar atributo
+
+                    </button>
+
+                    <ul id="listaAtributos" class="list-group mt-3"></ul>
+
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button
+                        id="btnGuardar"
+                        type="submit"
+                        class="btn btn-success modern-button"
+                    >
+                        Guardar registro
+                    </button>
+
+                    <button
+                        id="btnLimpiar"
+                        type="button"
+                        class="btn btn-outline-secondary modern-button"
+                    >
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel-crud modern-panel">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-collection"></i>
+                </div>
+
+                <div>
+
+                    <h3>Cultivos registrados</h3>
+
+                    <p>
+                        Consulta y administra los cultivos disponibles en el sistema.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input
+                    id="buscador"
+                    class="form-control"
+                    placeholder="Buscar por nombre, nombre científico o categoría..."
+                >
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle modern-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Nombre común</th>
+                            <th>Nombre científico</th>
+                            <th>Categoría</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaRegistros"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4">
+
+        <i class="bi bi-leaf"></i>
+        AgroTrace CR
+
+        <p class="small text-muted mb-0">
+            Cultivando confianza, conectando productores.
+        </p>
+
+        <p class="small text-muted mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+
+    </footer>
+
+    <script type="module" src="js/crops.js"></script>
+
+</body>
+
+</html>

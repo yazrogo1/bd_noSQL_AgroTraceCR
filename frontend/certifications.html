@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificaciones | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                <i class="bi bi-house-door"></i>
+                Inicio
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="module-hero mb-4">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-shield-check"></i>
+                    Calidad y confianza
+                </span>
+
+                <h1>Certificaciones agrícolas</h1>
+
+                <p>
+                    Gestiona los certificados de las fincas y garantiza
+                    la calidad y trazabilidad de los productos agrícolas.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-patch-check"></i>
+            </div>
+
+        </section>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </div>
+
+                    <span>Total de certificados</span>
+                    <h2 id="totalCertificaciones">0</h2>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <span>Vigentes</span>
+                    <h2 id="totalVigentes">0</h2>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-yellow">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+
+                    <span>Próximas a vencer</span>
+                    <h2 id="totalProximas">0</h2>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-red">
+                        <i class="bi bi-shield-x"></i>
+                    </div>
+
+                    <span>Vencidas o revocadas</span>
+                    <h2 id="totalVencidas">0</h2>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none"></div>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-file-earmark-plus"></i>
+                </div>
+
+                <div>
+                    <h3 id="tituloFormulario">
+                        Registrar certificación
+                    </h3>
+
+                    <p>Completa la información del certificado agrícola.</p>
+                </div>
+
+            </div>
+
+            <form id="formulario">
+
+                <h6 class="form-section-title">
+                    <i class="bi bi-building"></i>
+                    Información general
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="certifierId">
+                            Entidad certificadora
+                        </label>
+
+                        <select id="certifierId" class="form-select" required>
+                            <option value="">Seleccione una organización</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="farmId">
+                            Finca certificada
+                        </label>
+
+                        <select id="farmId" class="form-select" required>
+                            <option value="">Seleccione una finca</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="scheme">
+                            Tipo de certificación
+                        </label>
+
+                        <input
+                            type="text"
+                            id="scheme"
+                            class="form-control"
+                            placeholder="Ej. Certificación orgánica"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="certificateNumber">
+                            Número de certificado
+                        </label>
+
+                        <input
+                            type="text"
+                            id="certificateNumber"
+                            class="form-control"
+                            placeholder="Ej. CERT-001"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <h6 class="form-section-title">
+                    <i class="bi bi-calendar-check"></i>
+                    Vigencia y documentación
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="issuedAt">
+                            Fecha de emisión
+                        </label>
+
+                        <input
+                            type="date"
+                            id="issuedAt"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="expiresAt">
+                            Fecha de vencimiento
+                        </label>
+
+                        <input
+                            type="date"
+                            id="expiresAt"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label class="form-label" for="documentUrl">
+                            Enlace del documento
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-link-45deg"></i>
+                            </span>
+
+                            <input
+                                type="url"
+                                id="documentUrl"
+                                class="form-control"
+                                placeholder="https://..."
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <details class="optional-section mb-4">
+
+                    <summary>
+                        <i class="bi bi-exclamation-circle"></i>
+                        Información de revocación
+                    </summary>
+
+                    <p class="text-muted mt-3">
+                        Completa esta sección únicamente si la certificación
+                        ha sido revocada.
+                    </p>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label" for="revokedAt">
+                                Fecha de revocación
+                            </label>
+
+                            <input
+                                type="date"
+                                id="revokedAt"
+                                class="form-control"
+                            >
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label" for="revocationReason">
+                                Motivo de revocación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="revocationReason"
+                                class="form-control"
+                                placeholder="Indique el motivo"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button
+                        type="submit"
+                        id="btnGuardar"
+                        class="btn btn-success modern-button"
+                    >
+                        Guardar certificación
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnLimpiar"
+                        class="btn btn-outline-secondary modern-button"
+                    >
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel-crud modern-panel">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-folder-check"></i>
+                </div>
+
+                <div>
+                    <h3>Certificaciones registradas</h3>
+                    <p>Consulta y administra los certificados existentes.</p>
+                </div>
+
+            </div>
+
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input
+                    type="text"
+                    id="buscador"
+                    class="form-control"
+                    placeholder="Buscar por certificado, finca o estado..."
+                >
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle modern-table">
+
+                    <thead>
+                        <tr>
+                            <th>Certificado</th>
+                            <th>Tipo</th>
+                            <th>Finca</th>
+                            <th>Certificadora</th>
+                            <th>Vencimiento</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaRegistros"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4">
+
+        <i class="bi bi-leaf"></i>
+        AgroTrace CR
+
+        <p class="small text-muted mb-0">
+            Cultivando confianza, conectando productores.
+        </p>
+
+    </footer>
+
+    <script type="module" src="js/certifications.js"></script>
+
+</body>
+
+</html>

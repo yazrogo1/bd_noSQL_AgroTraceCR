@@ -317,3 +317,295 @@ export async function configurarOrganizationsFarms() {
     );
 }
 
+export async function configurarCrops() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "crops", {
+        bsonType: "object",
+
+        required: [
+            "commonName",
+            "category",
+            "attributeDefinitions",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        properties: {
+            commonName: texto,
+            scientificName: texto,
+            category: texto,
+
+            attributeDefinitions: {
+                bsonType: "array",
+                items: {
+                    bsonType: "object",
+                    required: [
+                        "name",
+                        "dataType",
+                        "isRequired"
+                    ],
+                    properties: {
+                        name: texto,
+                        dataType: texto,
+                        unit: texto,
+                        isRequired: {
+                            bsonType: "bool"
+                        }
+                    }
+                }
+            },
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        }
+    });
+
+    await db.collection("crops").createIndex(
+        { commonName: 1 }
+    );
+
+    await db.collection("crops").createIndex(
+        { category: 1 }
+    );
+
+    console.log("Validaciones e índices de crops configurados");
+}
+
+export async function configurarLots() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "lots", {
+        bsonType: "object",
+
+        required: [
+            "lotCode",
+            "qrToken",
+            "farmId",
+            "cropId",
+            "harvestDate",
+            "unit",
+            "harvestedQuantity",
+            "availableQuantity",
+            "unitPrice",
+            "cropAttributes",
+            "certificationIds",
+            "status",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        properties: {
+
+            lotCode: texto,
+            qrToken: texto,
+
+            farmId: {
+                bsonType: "objectId"
+            },
+
+            cropId: {
+                bsonType: "objectId"
+            },
+
+            variety: texto,
+
+            harvestDate: {
+                bsonType: "date"
+            },
+
+            unit: texto,
+
+            harvestedQuantity: {
+                ...numero,
+                minimum: 0,
+                exclusiveMinimum: true
+            },
+
+            availableQuantity: {
+                ...numero,
+                minimum: 0
+            },
+
+            unitPrice: {
+                bsonType: "object",
+
+                required: ["amount", "currency"],
+
+                properties: {
+                    amount: {
+                        bsonType: "decimal",
+                        minimum: 0
+                    },
+
+                    currency: texto
+                }
+            },
+
+            cropAttributes: {
+                bsonType: "array",
+
+                items: {
+                    bsonType: "object",
+
+                    required: ["name", "value"],
+
+                    properties: {
+                        name: texto,
+
+                        value: {
+                            bsonType: [
+                                "string",
+                                "double",
+                                "int",
+                                "long",
+                                "decimal",
+                                "bool"
+                            ]
+                        },
+
+                        unit: texto
+                    }
+                }
+            },
+
+            certificationIds: {
+                bsonType: "array",
+
+                items: {
+                    bsonType: "objectId"
+                }
+            },
+
+            status: texto,
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        }
+    });
+
+    await db.collection("lots").createIndex(
+        { lotCode: 1 },
+        { unique: true }
+    );
+
+    await db.collection("lots").createIndex(
+        { qrToken: 1 },
+        { unique: true }
+    );
+
+    await db.collection("lots").createIndex(
+        { farmId: 1 }
+    );
+
+    await db.collection("lots").createIndex(
+        { cropId: 1 }
+    );
+
+    await db.collection("lots").createIndex(
+        { status: 1 }
+    );
+
+    await db.collection("lots").createIndex(
+        { harvestDate: 1 }
+    );
+
+    console.log("Validaciones e índices de lots configurados");
+}
+
+export async function configurarCertifications() {
+
+    const db = getDB();
+
+    await aplicarEsquema(db, "certifications", {
+        bsonType: "object",
+
+        required: [
+            "certifierId",
+            "farmId",
+            "scheme",
+            "certificateNumber",
+            "issuedAt",
+            "expiresAt",
+            "documentUrl",
+            "createdAt",
+            "updatedAt"
+        ],
+
+        properties: {
+
+            certifierId: {
+                bsonType: "objectId"
+            },
+
+            farmId: {
+                bsonType: "objectId"
+            },
+
+            scheme: texto,
+
+            certificateNumber: texto,
+
+            issuedAt: {
+                bsonType: "date"
+            },
+
+            expiresAt: {
+                bsonType: "date"
+            },
+
+            revokedAt: {
+                bsonType: "date"
+            },
+
+            revocationReason: texto,
+
+            documentUrl: texto,
+
+            createdAt: {
+                bsonType: "date"
+            },
+
+            updatedAt: {
+                bsonType: "date"
+            }
+        }
+    });
+
+    await db.collection("certifications").createIndex(
+        { certifierId: 1 }
+    );
+
+    await db.collection("certifications").createIndex(
+        { farmId: 1 }
+    );
+
+    await db.collection("certifications").createIndex(
+        { certifierId: 1, certificateNumber: 1 },
+        { unique: true }
+    );
+
+    await db.collection("certifications").createIndex(
+        { scheme: 1 }
+    );
+
+    await db.collection("certifications").createIndex(
+        { expiresAt: 1 }
+    );
+
+    console.log(
+        "Validaciones e índices de certifications configurados"
+    );
+}

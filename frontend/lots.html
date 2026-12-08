@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de lotes | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+    <link rel="stylesheet" href="css/agrotrace-modules.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-leaf"></i>
+                AgroTrace CR
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                <i class="bi bi-house-door"></i>
+                Inicio
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="module-hero mb-4">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="bi bi-box-seam"></i>
+                    Producción y trazabilidad
+                </span>
+
+                <h1>Gestión de lotes</h1>
+
+                <p>
+                    Controla la producción agrícola, administra las cosechas
+                    y garantiza la trazabilidad de cada producto desde
+                    su finca de origen.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-box-seam"></i>
+            </div>
+
+        </section>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-boxes"></i>
+                    </div>
+
+                    <span>Lotes registrados</span>
+                    <h2 id="totalLotes">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <span>Lotes disponibles</span>
+                    <h2 id="totalDisponibles">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-yellow">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+
+                    <span>Lotes en borrador</span>
+                    <h2 id="totalBorradores">—</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-bag-check"></i>
+                    </div>
+
+                    <span>Lotes vendidos</span>
+                    <h2 id="totalVendidos">—</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="mensaje" class="alert d-none" role="status"></div>
+
+        <section class="panel-crud modern-panel mb-4">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+
+                    <h3 id="tituloFormulario">Registrar lote</h3>
+
+                    <p>
+                        Registra una cosecha y su información de trazabilidad.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="formulario">
+
+                <h6 class="form-section-title">
+
+                    <i class="bi bi-info-circle"></i>
+                    Información general
+
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="lotCode">
+                            Código del lote
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lotCode"
+                            class="form-control"
+                            placeholder="Ej. LOTE-001"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="farmId">
+                            Finca de origen
+                        </label>
+
+                        <select id="farmId" class="form-select" required>
+
+                            <option value="">Seleccione una finca</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="cropId">
+                            Cultivo
+                        </label>
+
+                        <select id="cropId" class="form-select" required>
+
+                            <option value="">Seleccione un cultivo</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="variety">
+                            Variedad
+                        </label>
+
+                        <input
+                            type="text"
+                            id="variety"
+                            class="form-control"
+                            placeholder="Ej. Arábica"
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="harvestDate">
+                            Fecha de cosecha
+                        </label>
+
+                        <input
+                            type="date"
+                            id="harvestDate"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="unit">
+                            Unidad de medida
+                        </label>
+
+                        <select id="unit" class="form-select" required>
+
+                            <option value="kg">Kilogramos</option>
+                            <option value="g">Gramos</option>
+                            <option value="unit">Unidades</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <h6 class="form-section-title">
+
+                    <i class="bi bi-bar-chart"></i>
+                    Producción e inventario
+
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="harvestedQuantity">
+                            Cantidad cosechada
+                        </label>
+
+                        <input
+                            type="number"
+                            id="harvestedQuantity"
+                            class="form-control"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Ej. 100"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="availableQuantity">
+                            Cantidad disponible
+                        </label>
+
+                        <input
+                            type="number"
+                            id="availableQuantity"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                            placeholder="Ej. 60"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="unitPrice">
+                            Precio unitario
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">₡</span>
+
+                            <input
+                                type="number"
+                                id="unitPrice"
+                                class="form-control"
+                                min="0"
+                                step="0.01"
+                                placeholder="Ej. 3000"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-12">
+
+                        <label class="form-label" for="status">
+                            Estado del lote
+                        </label>
+
+                        <select id="status" class="form-select" required>
+
+                            <option value="listed">Disponible</option>
+                            <option value="draft">Borrador</option>
+                            <option value="sold">Vendido</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="optional-section mb-4">
+
+                    <h6 class="form-section-title mb-2">
+
+                        <i class="bi bi-shield-check"></i>
+                        Certificaciones agrícolas
+
+                    </h6>
+
+                    <p class="text-muted small">
+
+                        Vincula las certificaciones de la finca
+                        para respaldar la calidad y el origen del producto.
+
+                    </p>
+
+                    <label class="form-label" for="certificationIds">
+                        Certificaciones asociadas
+                    </label>
+
+                    <select
+                        id="certificationIds"
+                        class="form-select"
+                        multiple
+                        size="3"
+                    ></select>
+
+                    <div class="form-text">
+
+                        Mantén presionada la tecla Command (⌘) en Mac
+                        o Ctrl en Windows para seleccionar varias certificaciones.
+
+                    </div>
+
+                </div>
+
+                <div class="optional-section mb-4">
+
+                    <h6 class="form-section-title mb-2">
+
+                        <i class="bi bi-sliders"></i>
+                        Atributos del cultivo
+
+                    </h6>
+
+                    <p class="text-muted small">
+
+                        Completa las características específicas
+                        definidas para el cultivo seleccionado.
+
+                    </p>
+
+                    <div id="atributosCultivo" class="row g-3 mb-3">
+
+                        <p class="text-muted mb-0">
+
+                            Seleccione un cultivo para mostrar sus atributos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button
+                        type="submit"
+                        id="btnGuardar"
+                        class="btn btn-success modern-button"
+                    >
+                        Guardar registro
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnLimpiar"
+                        class="btn btn-outline-secondary modern-button"
+                    >
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel-crud modern-panel">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="bi bi-boxes"></i>
+                </div>
+
+                <div>
+
+                    <h3>Lotes registrados</h3>
+
+                    <p>
+                        Consulta el inventario, los precios y el estado
+                        de la producción agrícola.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input
+                    type="text"
+                    id="buscador"
+                    class="form-control"
+                    placeholder="Buscar por código, finca, cultivo o estado..."
+                >
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle modern-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Código</th>
+                            <th>Finca</th>
+                            <th>Cultivo</th>
+                            <th>Cosechado</th>
+                            <th>Disponible</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaRegistros"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4">
+
+        <i class="bi bi-leaf"></i>
+        AgroTrace CR
+
+        <p class="small text-muted mb-0">
+            Cultivando confianza, conectando productores.
+        </p>
+
+        <p class="small text-muted mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+
+    </footer>
+
+    <script type="module" src="js/lots.js"></script>
+
+</body>
+
+</html>
